@@ -1,11 +1,16 @@
-# Release status — 2026-12-01
+# JSA Local release status
 
-- **Latest completed application artifact:** JSA Local v1.5.87 (UX-R5-B).
-- **Build marker:** `JSA_LOCAL_UXR5B_V1_5_87_20261201`.
-- **Automated validation reported with that artifact:** TypeScript Production Build PASS; 513/513 tests PASS.
-- **Jira production write:** disabled (HTTP 403 in available local tests).
-- **Windows native user acceptance:** pending.
-- **UX-R5-C:** investigated, not implemented/released.
-- **This repository:** documentation bootstrap only; full sources NOT uploaded. Previous ZIP packages are local artifacts, not Git history.
+**Source snapshot date:** 2026-12-01
 
-Before treating any public source upload as complete, audit for credentials, real project data, Slack webhooks, corporate identifiers and personal email addresses.
+| Item | Status |
+|---|---|
+| Latest completed version | v1.5.87 / UX-R5-B |
+| BUILD_MARKER | `JSA_LOCAL_UXR5B_V1_5_87_20261201` |
+| Public repository source sync | COMPLETE: sanitized source + compiled runtime + tests + Windows scripts |
+| Local TypeScript build | PASS |
+| Automated suite on sanitized source | 513/513 PASS |
+| Jira production writes | Disabled; safety tests retained |
+| Windows native user acceptance | PENDING |
+| UX-R5-C | Under review, not released |
+
+The `SHA256_MANIFEST.txt` inventories the published source snapshot only. Excluded corporate evidence and personal runtime files are neither mirrored nor included in the manifest.

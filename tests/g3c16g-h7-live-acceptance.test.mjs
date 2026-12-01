@@ -14,7 +14,7 @@ const rule=target=>validateComposedRule({profileId:profile.id,name:'Workflow acc
 async function preview(key,target,m) {return inspectReadOnlyJiraPreview(profile,rule(target),{issues:[issue(key)],scopeJql:'project = DEMO',partial:false,received:1,limit:250,pageCount:1},async()=>m);}
 test('imported Windows acceptance: complete read-only coverage, no production write',()=>{
  assert.equal(evidence.status,'READY_READ_ONLY');assert.equal(evidence.checkedCount,2);assert.equal(evidence.failedCount,0);assert.equal(evidence.productionWritesEnabled,false);assert.equal(evidence.appliedCount,0);
- for(const e of evidence.issues){assert.equal(Object.keys(e.fields).length,7);assert.equal(e.incompleteMetadataItems,0);assert.deepEqual(e.fields.components.ops,['add','set','remove']);assert.equal(e.fields.components.required,true);assert.equal(e.fields.components.allowedCount,26);assert.equal(e.fields.customfield_10015.schema,'date');assert.equal(e.fields.duedate.schema,'date');}
+ for(const e of evidence.issues){assert.equal(Object.keys(e.fields).length,7);assert.equal(e.incompleteMetadataItems,0);assert.deepEqual(e.fields.components.ops,['add','set','remove']);assert.equal(e.fields.components.required,true);assert.equal(e.fields.components.allowedCount,2);assert.equal(e.fields.customfield_10015.schema,'date');assert.equal(e.fields.duedate.schema,'date');}
 });
 test('DEMO-7813 transitions without public required fields remain candidate, advisory only',async()=>{
  const e=evidence.issues.find(i=>i.issueKey==='DEMO-7813');const m=meta(e);
