@@ -1,1 +1,192 @@
-The requested file reference is not currently visible. Use files.search or files.list to rediscover the file, then retry with a returned ref_id or file_id.
+{
+  "source": "Fully synthetic sample for public JSA Local regression tests",
+  "status": "READY_READ_ONLY",
+  "checkedCount": 2,
+  "failedCount": 0,
+  "productionWritesEnabled": false,
+  "appliedCount": 0,
+  "issues": [
+    {
+      "issueKey": "DEMO-7813",
+      "fields": {
+        "summary": {
+          "present": true,
+          "ops": [
+            "set"
+          ],
+          "required": true,
+          "schema": "string",
+          "allowedCount": null
+        },
+        "assignee": {
+          "present": true,
+          "ops": [
+            "set"
+          ],
+          "required": false,
+          "schema": "user",
+          "allowedCount": null
+        },
+        "priority": {
+          "present": true,
+          "ops": [
+            "set"
+          ],
+          "required": false,
+          "schema": "priority",
+          "allowedCount": null
+        },
+        "labels": {
+          "present": true,
+          "ops": [
+            "add",
+            "set",
+            "remove"
+          ],
+          "required": false,
+          "schema": "array",
+          "allowedCount": null
+        },
+        "components": {
+          "present": true,
+          "ops": [
+            "add",
+            "set",
+            "remove"
+          ],
+          "required": true,
+          "schema": "array",
+          "allowedCount": 2
+        },
+        "customfield_10015": {
+          "present": true,
+          "ops": [
+            "set"
+          ],
+          "required": false,
+          "schema": "date",
+          "allowedCount": null
+        },
+        "duedate": {
+          "present": true,
+          "ops": [
+            "set"
+          ],
+          "required": false,
+          "schema": "date",
+          "allowedCount": null
+        }
+      },
+      "transitions": [
+        {
+          "targetStatus": "해야 할 일",
+          "requiredFields": [],
+          "fieldsComplete": true
+        },
+        {
+          "targetStatus": "Hold",
+          "requiredFields": [],
+          "fieldsComplete": true
+        },
+        {
+          "targetStatus": "완료",
+          "requiredFields": [],
+          "fieldsComplete": true
+        },
+        {
+          "targetStatus": "spec out",
+          "requiredFields": [],
+          "fieldsComplete": true
+        }
+      ],
+      "incompleteMetadataItems": 0
+    },
+    {
+      "issueKey": "DEMO-8965",
+      "fields": {
+        "summary": {
+          "present": true,
+          "ops": [
+            "set"
+          ],
+          "required": true,
+          "schema": "string",
+          "allowedCount": null
+        },
+        "assignee": {
+          "present": true,
+          "ops": [
+            "set"
+          ],
+          "required": false,
+          "schema": "user",
+          "allowedCount": null
+        },
+        "priority": {
+          "present": true,
+          "ops": [
+            "set"
+          ],
+          "required": false,
+          "schema": "priority",
+          "allowedCount": null
+        },
+        "labels": {
+          "present": true,
+          "ops": [
+            "add",
+            "set",
+            "remove"
+          ],
+          "required": false,
+          "schema": "array",
+          "allowedCount": null
+        },
+        "components": {
+          "present": true,
+          "ops": [
+            "add",
+            "set",
+            "remove"
+          ],
+          "required": true,
+          "schema": "array",
+          "allowedCount": 2
+        },
+        "customfield_10015": {
+          "present": true,
+          "ops": [
+            "set"
+          ],
+          "required": false,
+          "schema": "date",
+          "allowedCount": null
+        },
+        "duedate": {
+          "present": true,
+          "ops": [
+            "set"
+          ],
+          "required": false,
+          "schema": "date",
+          "allowedCount": null
+        }
+      },
+      "transitions": [
+        {
+          "targetStatus": "수정 필요함",
+          "requiredFields": [],
+          "fieldsComplete": true
+        },
+        {
+          "targetStatus": "완료",
+          "requiredFields": [
+            "resolution"
+          ],
+          "fieldsComplete": true
+        }
+      ],
+      "incompleteMetadataItems": 0
+    }
+  ]
+}
