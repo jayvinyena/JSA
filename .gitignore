@@ -1,0 +1,41 @@
+# Runtime user data and secrets
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.pfx
+*.pem
+*.key
+*.p12
+*.p8
+credentials/
+user-data/
+runtime-data/
+.local/
+logs/
+tmp/
+temp/
+node_modules/
+
+# Generated binaries / bundles
+*.zip
+*.7z
+*.rar
+*.exe
+*.msi
+*.msix
+*.dll
+*.pdb
+coverage/
+.nyc_output/
+.DS_Store
+Thumbs.db
+
+# Explicitly check before committing examples and release evidence
+profiles/
+docs/evidence/
+docs/**/*.log
+*.csv
