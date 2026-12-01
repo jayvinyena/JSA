@@ -1,4 +1,4 @@
-# Runtime user data and secrets
+node_modules/
 .env
 .env.*
 !.env.example
@@ -9,8 +9,6 @@
 *.pfx
 *.pem
 *.key
-*.p12
-*.p8
 credentials/
 user-data/
 runtime-data/
@@ -18,24 +16,13 @@ runtime-data/
 logs/
 tmp/
 temp/
-node_modules/
-
-# Generated binaries / bundles
 *.zip
 *.7z
-*.rar
 *.exe
 *.msi
-*.msix
-*.dll
-*.pdb
 coverage/
-.nyc_output/
 .DS_Store
 Thumbs.db
-
-# Explicitly check before committing examples and release evidence
 profiles/
 docs/evidence/
 docs/**/*.log
-*.csv
