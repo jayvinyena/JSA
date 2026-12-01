@@ -18,5 +18,5 @@ test('R4 four task panels and all key actions are unchanged',()=>{
 test('R4 does not relax Jira production write guard',()=>{
  assert.match(server,/productionWritesEnabled:false/);
  assert.match(server,/writeJson\(res,403/);
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
 });

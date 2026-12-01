@@ -5,7 +5,7 @@ test('localhost app health, profile persist, CSRF and production-write guard',as
  const child=spawn(process.execPath,['dist/server.mjs'],{cwd:new URL('..',import.meta.url),env:{...process.env,JSA_PORT:String(port),JSA_DATA_DIR:dir,JSA_JIRA_EMAIL:'',JSA_JIRA_API_TOKEN:''},stdio:'ignore'});
  try{
   let ready=false;for(let i=0;i<60;i++){try{const res=await fetch(origin+'/api/health');if(res.ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,75));}assert.ok(ready,'server start');
-  const h=await (await fetch(origin+'/api/health')).json();assert.equal(h.mode,'G3_READ_ONLY');assert.equal(h.buildMarker,'JSA_LOCAL_UXR5B_V1_5_87_20261201');
+  const h=await (await fetch(origin+'/api/health')).json();assert.equal(h.mode,'G3_READ_ONLY');assert.equal(h.buildMarker,'JSA_LOCAL_UXR5C_V1_5_88_20261201');
   const data={name:'A',jiraBaseUrl:'https://demo.atlassian.net',projectKey:'DEMO',extraJql:'',startDateField:'customfield_10015',dueDateField:'duedate',milestoneField:'fixVersions',targetMilestone:'',doneStatuses:[],progressStatuses:[],excludedStatuses:[],allowedEditorEmails:[],allowedEditorDisplayNames:[],enabledRules:['RULE-001']};
   const denied=await fetch(origin+'/api/profiles',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});assert.equal(denied.status,403);
   const created=await fetch(origin+'/api/profiles',{method:'POST',headers:{'content-type':'application/json','x-jsa-client':'local-ui','origin':origin},body:JSON.stringify(data)});assert.equal(created.status,201);

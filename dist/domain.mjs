@@ -1,6 +1,6 @@
-/** BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | Dry Run aggregate comparison, no production Jira writes */
-export const VERSION = '1.5.87-uxr5b-rules-direct-management';
-export const BUILD_MARKER = 'JSA_LOCAL_UXR5B_V1_5_87_20261201';
+/** BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | Dry Run aggregate comparison, no production Jira writes */
+export const VERSION = '1.5.88-uxr5c-rule-library-structure';
+export const BUILD_MARKER = 'JSA_LOCAL_UXR5C_V1_5_88_20261201';
 export const ALL_RULE_IDS = ['RULE-001', 'RULE-006', 'RULE-002', 'RULE-003', 'RULE-005', 'RULE-004'];
 export function validateProfile(input) {
     if (!input || typeof input !== 'object' || Array.isArray(input))

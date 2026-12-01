@@ -22,7 +22,7 @@ test('H1 new guidance elements are inside existing operations and Dry Run views'
  assert.match(html,/id="dry-attention-guide"[^>]+role="status"/);
  assert.match(html,/id="dry-attention-guide-back"/);
  assert.match(css,/\.ops-action-guide\[hidden\]\{display:none!important\}/);
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
 });
 test('H2 schedule issue shows actionable settings guidance without saving',()=>{
  const h=build();h.api.showOperationActionGuide('schedule');

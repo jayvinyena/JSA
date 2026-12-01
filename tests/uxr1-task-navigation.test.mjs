@@ -59,5 +59,5 @@ test('R1: navigation remains accessible; Jira production-write block remains',()
  assert.match(css,/\.uxr1-workstrip-actions \.[^{]*button/);
  assert.match(server,/productionWritesEnabled:false/);
  assert.match(server,/writeJson\(res,403/);
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
 });

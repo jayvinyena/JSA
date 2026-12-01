@@ -15,7 +15,7 @@ test('ProcessStartInfo and log both use same scalar path',()=>{
   assert.match(launcher,/Test-Path -LiteralPath \$serverScript -PathType Leaf/);
 });
 test('health marker updated and production write still disabled',()=>{
-  assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+  assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
   const server=readFileSync(new URL('../dist/server.mjs',import.meta.url),'utf8');
   assert.match(server,/productionWritesEnabled:\s*false/);
 });

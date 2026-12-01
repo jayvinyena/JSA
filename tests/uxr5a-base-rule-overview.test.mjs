@@ -61,7 +61,7 @@ test('R5A project not selected and failed condition lookup do not claim saved de
 });
 test('R5A six built-in rules, unchanged server guard, and local-only settings action',()=>{
  for(const id of ['RULE-001','RULE-002','RULE-003','RULE-004','RULE-005','RULE-006'])assert.ok(catalog.includes(id));
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
  assert.match(server,/productionWritesEnabled:false/);
  assert.match(server,/writeJson\(res,403/);
  assert.match(app,/\$\('uxr5-open-rule-settings'\)\.addEventListener\('click',\(\)=>selectTab\('config'\)\)/);

@@ -24,7 +24,7 @@ test('H2 four section headings have unique ids and full navigation',()=>{
  assert.match(css,/--ops-attention-action-width:166px/);
 });
 test('H3 runtime marker and read-only production guard retained',()=>{
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
  assert.match(server,/productionWritesEnabled:false/);
  assert.match(server,/writeJson\(res,403/);
 });

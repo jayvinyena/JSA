@@ -1,4 +1,4 @@
-/** BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | read-only in-page navigation and uniform action geometry */
+/** BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | read-only in-page navigation and uniform action geometry */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -27,7 +27,7 @@ test('J3 shared 166x36px actions and production write guard remain',()=>{
  assert.match(css,/--ops-attention-action-width:166px/);
  assert.match(css,/\.ops-attention-item \.button,\s*\.ops-attention-footer \.ops-attention-toggle/);
  assert.match(css,/height:36px/);
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
  assert.match(server,/productionWritesEnabled:false/);
  assert.match(server,/writeJson\(res,403/);
 });

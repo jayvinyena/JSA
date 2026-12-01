@@ -1,7 +1,7 @@
-/* BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | UX-R3 linked operations and Dry Run comparisons; NO Jira production write */
+/* BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | UX-R3 linked operations and Dry Run comparisons; NO Jira production write */
 'use strict';
 const $=(id)=>document.getElementById(id);
-const state={autoRunning:false,stopRequested:false,profiles:[], accounts:[],selectedAccountId:null,selectedId:null, defaults:null, rules:[], activeTab:'automation',dryRulePreference:'__BASE__',busy:false,runCreatePending:false,selectedRunId:null,dryViewMode:'workflow',evalOffset:0,evalFilter:'PROPOSED',evalQuery:'',runs:[],ruleSchema:null,ruleDrafts:[],ruleTemplates:[],templateSource:null,editingRuleId:null,draftConditions:[],composerSchema:null,composerDrafts:[],editingComposerId:null,composerConditions:[],composerActions:[],composerPreviewRevision:0,lastComposerPreviewRule:null,lastComposerPreviewRevision:0,composerSavedSignature:null,composerPreviewSignature:null,composerPreviewIsJira:false,composerAdvisorySignature:null,composerAdvisoryCount:0,composerValidationPending:false,composerExportSnapshot:null,composerReviewRows:null,composerReviewSelection:new Set(),automationMode:'conditions',automationScreen:'library',libraryView:'drafts',templateFilter:'ALL',editorOrigin:'new',composerReviewOpen:false,basicSavedSignature:null,composerCapabilities:null,capabilityRequest:0,composerIssueCapabilities:null,issueCapabilityRequest:0,operationsRequestSequence:0,runsRequestSequence:0,operationsRunGuide:null,operationsAttentionExpanded:false,operationsRecoveryExpanded:false,uxr2Handoff:null,uxr2DryLocation:'prepare',baseRuleConditionsStatus:'loading',baseRulePending:null};
+const state={autoRunning:false,stopRequested:false,profiles:[], accounts:[],selectedAccountId:null,selectedId:null, defaults:null, rules:[], activeTab:'automation',dryRulePreference:'__BASE__',busy:false,runCreatePending:false,selectedRunId:null,dryViewMode:'workflow',evalOffset:0,evalFilter:'PROPOSED',evalQuery:'',runs:[],ruleSchema:null,ruleDrafts:[],ruleTemplates:[],templateSource:null,editingRuleId:null,draftConditions:[],composerSchema:null,composerDrafts:[],composerDraftsStatus:'loading',editingComposerId:null,composerConditions:[],composerActions:[],composerPreviewRevision:0,lastComposerPreviewRule:null,lastComposerPreviewRevision:0,composerSavedSignature:null,composerPreviewSignature:null,composerPreviewIsJira:false,composerAdvisorySignature:null,composerAdvisoryCount:0,composerValidationPending:false,composerExportSnapshot:null,composerReviewRows:null,composerReviewSelection:new Set(),automationMode:'conditions',automationScreen:'library',libraryView:'drafts',templateFilter:'ALL',editorOrigin:'new',composerReviewOpen:false,basicSavedSignature:null,composerCapabilities:null,capabilityRequest:0,composerIssueCapabilities:null,issueCapabilityRequest:0,operationsRequestSequence:0,runsRequestSequence:0,operationsRunGuide:null,operationsAttentionExpanded:false,operationsRecoveryExpanded:false,uxr2Handoff:null,uxr2DryLocation:'prepare',baseRuleConditionsStatus:'loading',baseRulePending:null};
 let uxr3PendingCompare=null; // one-shot profile-scoped UI navigation; never computes or runs automatically
 let dryCompareDetailSequence=0;
 let dryCompareDetailOffset=0;
@@ -502,12 +502,72 @@ function renderBaseRuleOverview(){
   const dry=el('button','button uxr5b-row-button','Dry Run 준비');dry.type='button';dry.disabled=!p;
   if(typeof dry.addEventListener==='function')dry.addEventListener('click',()=>prepareBaseRuleDryRun());
   actions.append(toggleLabel,edit,dry);
+  if(saved&&conditionState==='ready'){
+   const history=el('button','button uxr5c-history-action','조건 이력');history.type='button';
+   history.setAttribute('aria-label',`${rule.id} 조건 이력 보기`);
+   if(typeof history.addEventListener==='function')history.addEventListener('click',()=>openUxr5cRuleHistory(rule.id));
+   actions.append(history);
+  }
   row.append(info,states,actions);root.append(row);
   }
  if($('uxr5b-pending'))renderBaseRulePendingControls();
 }
+/* UX-R5-C: primary custom drafts and advanced condition history are presentation-only.
+   Existing save/copy/delete handlers preserve their explicit local mutation contract. */
+function renderUxr5cCustomRules(){
+ const root=$('uxr5c-custom-list'),count=$('uxr5c-custom-count');
+ if(!root||!count)return;
+ root.replaceChildren();
+ const p=current(),status=state.composerDraftsStatus;
+ if(!p){count.textContent='프로젝트 미선택';root.append(el('p','uxr5c-custom-empty','프로젝트를 선택하면 저장된 사용자 규칙을 확인할 수 있습니다.'));return;}
+ if(status==='loading'||status==='unavailable'){
+  count.textContent='조회 중';root.append(el('p','uxr5c-custom-empty','사용자 규칙을 불러오는 중입니다.'));return;
+ }
+ if(status==='error'){
+  count.textContent='확인 불가';root.append(el('p','uxr5c-custom-empty','사용자 규칙을 조회하지 못했습니다. 0건으로 표시하지 않습니다.'));return;
+ }
+ const all=state.composerDrafts.filter(d=>d.profileId===p.id);
+ const query=$('uxr5c-custom-query')?.value.trim().toLocaleLowerCase('ko-KR')||'';
+ const shown=all.filter(d=>String(d.name||'').toLocaleLowerCase('ko-KR').includes(query));
+ count.textContent=query?`${shown.length} / ${all.length}개`:`${all.length}개`;
+ if(!all.length){
+  const empty=el('div','uxr5c-custom-empty');empty.append(el('strong','','저장된 사용자 규칙이 없습니다.'),el('p','','기본 룰 6개는 위에서 관리할 수 있습니다. 새 규칙은 템플릿 또는 새 규칙 만들기에서 작성하세요.'));
+  root.append(empty);return;
+ }
+ if(!shown.length){root.append(el('p','uxr5c-custom-empty','검색 조건에 일치하는 사용자 규칙이 없습니다.'));return;}
+ for(const d of shown){
+  const row=el('div','uxr5c-custom-row');row.setAttribute('role','listitem');
+  const info=el('div','uxr5c-custom-info');info.append(el('strong','',d.name),el('small','',`조건 ${d.conditions?.length||0}개 · 작업 ${d.actions?.length||0}개 · ${format(d.updatedAt)}`));
+  const stateLabel=el('span','uxr5c-custom-state','저장된 초안 · 자동 실행 미연결');
+  const buttons=el('div','uxr5c-custom-actions');
+  for(const [label,cls,callback] of [
+   ['수정','automation-draft-edit',()=>openExistingDraft('composer',d)],
+   ['복제','automation-draft-clone',()=>openDuplicatedDraft('composer',d)],
+   ['템플릿 저장','automation-draft-template',()=>openTemplateCreate('composer',d)],
+   ['삭제','automation-draft-delete danger-text',(button)=>deleteLibraryDraft('composer',d,button)]
+  ]){
+   const button=el('button','button '+cls,label);button.type='button';button.setAttribute('aria-label',`${d.name} ${label}`);
+   button.addEventListener('click',()=>callback(button));buttons.append(button);
+  }
+  row.append(info,stateLabel,buttons);root.append(row);
+ }
+}
+function openUxr5cRuleHistory(ruleId){
+ const rule=state.rules.find(r=>r.id===ruleId);
+ if(!rule||state.baseRuleConditionsStatus!=='ready')return;
+ const history=$('uxr5c-history');if(!history)return;
+ history.open=true;
+ $('automation-draft-query').value=rule.id;
+ $('automation-draft-type').value='conditions';
+ $('automation-draft-usage').value='ALL';
+ $('automation-draft-sort').value='RECENT';
+ renderUnifiedDraftList();
+ history.scrollIntoView({behavior:'auto',block:'start'});
+ $('automation-draft-query').focus({preventScroll:true});
+}
 function renderUnifiedDraftList(){
  renderBaseRuleOverview();
+ if(typeof renderUxr5cCustomRules==='function')renderUxr5cCustomRules();
  const root=$('automation-draft-list');if(!root)return;root.replaceChildren();
  // getBaseRuleFilterSnapshot uses the same newest-first ruleDrafts order.
  const records=classifyLibraryDrafts(state.ruleDrafts,state.composerDrafts);
@@ -528,6 +588,7 @@ function renderUnifiedDraftList(){
  $('automation-draft-count').textContent=`저장 ${records.length}건 · 표시 ${visible.length}건`;
  updateLibraryNavigationCounts();
  $('automation-draft-state-count').textContent=`기본 룰 현재 조건 ${currentCount} · 이전 조건 ${priorCount} · 신규 룰 초안 ${composerCount}`;
+ const historyCount=$('uxr5c-history-count');if(historyCount)historyCount.textContent=state.baseRuleConditionsStatus==='error'?'조건 확인 불가':state.baseRuleConditionsStatus==='loading'?'조건 조회 중':`현재 ${currentCount} · 이전 ${priorCount}`;
  const hasSearch=!!query||filter!=='ALL'||usageFilter!=='ALL'||sort!=='RECENT';
  $('automation-draft-reset').disabled=!hasSearch;
  if(!records.length){renderAutomationDraftEmpty(root,false);return;}
@@ -559,6 +620,7 @@ function renderUnifiedDraftList(){
   row.append(item,actions);root.append(row);
  }
 }
+$('uxr5c-custom-query').addEventListener('input',renderUxr5cCustomRules);
 $('automation-draft-query').addEventListener('input',renderUnifiedDraftList);
 $('automation-draft-type').addEventListener('change',renderUnifiedDraftList);
 $('automation-draft-usage').addEventListener('change',renderUnifiedDraftList);
@@ -711,7 +773,7 @@ function changeActiveProfile(id){
  if(id!==state.selectedId&&!confirmDiscardBaseRulePending())return;
  if(id!==state.selectedId&&state.activeTab==='automation'&&state.automationScreen==='editor'&&!confirmLeaveAutomationEditor())return;
  if(state.busy||state.runCreatePending){notify('Dry Run 진행 중에는 프로젝트를 변경할 수 없습니다. 진행 중지 후 다시 시도하세요.',true);return;}
- if(state.selectedId!==id){state.baseRulePending=null;uxr3PendingCompare=null;hideUxr2Handoff();captureDryContext();resetDryRunCandidateDetails();state.operationsAttentionExpanded=false;state.operationsRecoveryExpanded=false;state.operationsRecoveryActions=null;const g=$('ops-action-guide');if(g)g.hidden=true;closeTemplateCreate();state.ruleTemplates=[];state.ruleDrafts=[];state.composerDrafts=[];state.baseRuleConditionsStatus='loading';state.libraryView='drafts';state.templateFilter='ALL';resetComposerCapability();state.selectedId=id;state.selectedRunId=null;state.dryViewMode='workflow';restoreDryContext(id);state.evalOffset=0;rememberCurrentProfile();resetReleasePrecheck();resetMockExecution();renderUnifiedDraftList();renderRuleTemplates();setTemplateFilter('ALL');setLibraryView('drafts');}
+ if(state.selectedId!==id){state.baseRulePending=null;uxr3PendingCompare=null;hideUxr2Handoff();captureDryContext();resetDryRunCandidateDetails();state.operationsAttentionExpanded=false;state.operationsRecoveryExpanded=false;state.operationsRecoveryActions=null;const g=$('ops-action-guide');if(g)g.hidden=true;closeTemplateCreate();state.ruleTemplates=[];state.ruleDrafts=[];state.composerDrafts=[];state.composerDraftsStatus='loading';state.baseRuleConditionsStatus='loading';if($('uxr5c-custom-query'))$('uxr5c-custom-query').value='';if($('uxr5c-history'))$('uxr5c-history').open=false;$('automation-draft-query').value='';$('automation-draft-type').value='conditions';$('automation-draft-usage').value='ALL';$('automation-draft-sort').value='RECENT';state.libraryView='drafts';state.templateFilter='ALL';resetComposerCapability();state.selectedId=id;state.selectedRunId=null;state.dryViewMode='workflow';restoreDryContext(id);state.evalOffset=0;rememberCurrentProfile();resetReleasePrecheck();resetMockExecution();renderUnifiedDraftList();renderRuleTemplates();setTemplateFilter('ALL');setLibraryView('drafts');}
  renderSidebar();fillForm(current());updateSelected();renderLauncher();
  if(state.activeTab==='automation'){resetDraft();resetComposer();showAutomationScreen('library');loadAutomationDrafts();}
  if(state.activeTab==='dryrun'){loadDryRuleOptions();loadRuns();}
@@ -1562,7 +1624,7 @@ function makeOperationAcceptanceSnapshot(d,runResult,profileId,stamp){
  const count=goodRuns&&profileId?own.length:null;
  return [
   '[JSA Local 운영 점검 · 읽기 전용]',
-  'BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201',
+  'BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201',
   '점검 시각(KST): '+stamp,
   '현재 프로젝트 선택: '+(profileId?'예':'아니오'),
   '예약 설정 조회: '+(goodSettings?'성공':'실패·미확인'),
@@ -2459,8 +2521,8 @@ function renderComposerPreview(){
  $('composer-preview').textContent=`실행 작업\n${tasks.join('\n')||'작업 추가 필요'}\n\n적용 대상 · ${checks.join(d.match==='ALL'?' 그리고 ':' 또는 ')||'조건 없이 전체 일감'}\n실행 시점 · ${d.trigger==='MANUAL'?'수동 실행':'예약 실행 (별도 설정 필요)'}\n\n서버 검증 시 DEMO 또는 Jira 읽기 전용(최대 250건)으로 예상 변경값을 확인합니다.\n로컬 초안 · Jira 변경 없음`;
 }
 async function loadComposerDrafts(){
- const p=current();state.composerDrafts=[];
- if(p){try{const data=await api('/api/composed-rules?profileId='+encodeURIComponent(p.id));if(current()?.id!==p.id)return;state.composerDrafts=data.drafts;}catch(e){if(current()?.id!==p.id)return;notify(e.message,true);}}
+ const p=current();state.composerDrafts=[];state.composerDraftsStatus=p?'loading':'unavailable';
+ if(p){try{const data=await api('/api/composed-rules?profileId='+encodeURIComponent(p.id));if(current()?.id!==p.id)return;state.composerDrafts=data.drafts;state.composerDraftsStatus='ready';}catch(e){if(current()?.id!==p.id)return;state.composerDraftsStatus='error';notify(e.message,true);}}
  renderComposerDraftList();
 }
 function setComposerDraft(d){

@@ -1,4 +1,4 @@
-/** BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | redacted read-only operations acceptance snapshot */
+/** BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | redacted read-only operations acceptance snapshot */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -26,7 +26,7 @@ test('A2 report includes only safe aggregate values and not raw secrets, issue d
  for(const value of ['SECRET_FROM_MSG','SECRET_RUN_ID','SECRET_LAST_SLACK_MESSAGE','SECRET_RUN_ERROR','SECRET_PROJECT','OTHER_PROJECT','SECRET_WEBHOOK','SECRET_EMAIL']){
   assert.ok(!report.includes(value),`raw confidential field exposed: ${value}`);
  }
- for(const value of ['예약 설정 조회: 성공','예약 Dry Run: 사용 중','최근 예약 결과: 완료','최근 Slack: 전송 성공','선택 프로젝트 조회 건수: 1건','선택 프로젝트 중단·진행: 1건','JSA_LOCAL_UXR5B_V1_5_87_20261201']) assert.ok(report.includes(value),value);
+ for(const value of ['예약 설정 조회: 성공','예약 Dry Run: 사용 중','최근 예약 결과: 완료','최근 Slack: 전송 성공','선택 프로젝트 조회 건수: 1건','선택 프로젝트 중단·진행: 1건','JSA_LOCAL_UXR5C_V1_5_88_20261201']) assert.ok(report.includes(value),value);
  assert.ok(report.includes('조회 범위: 최근 최대 40건'));
 });
 test('A3 API failure and unselected project remain unknown, not zero',()=>{
@@ -55,5 +55,5 @@ test('A5 rendering has no API, persistent writes, or execution side effects; cop
  assert.match(js, /field\.focus\(\);field\.select\(\)/);
  assert.match(server,/productionWritesEnabled:false/);
  assert.match(server,/writeJson\(res,403/);
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
 });

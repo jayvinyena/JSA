@@ -1699,7 +1699,7 @@ button:disabled {opacity:.57}
 .ops-recovery-info small,.ops-recovery-empty{font-size:11.5px;color:#64788d;line-height:1.55;overflow-wrap:anywhere}
 .ops-recovery-item .button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:166px;min-width:166px;max-width:166px;flex:0 0 166px;height:36px;min-height:36px;padding:0 7px;font-size:12px;white-space:nowrap}
 @media(max-width:650px){.ops-recovery{padding:10px 9px 3px}.ops-recovery-item{flex-wrap:wrap;align-items:flex-start;gap:7px}.ops-recovery-item .button{margin-left:auto}}
-/* BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | sectioned operations UX, only GET and explicit navigation, no production writes */
+/* BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | sectioned operations UX, only GET and explicit navigation, no production writes */
 
 /* G3-C19-D v1.5.72: stronger section hierarchy across operations page. */
 .ops-recovery-header h4 small{font-size:11px;font-weight:500;color:#687c90;margin-left:7px}
@@ -1710,7 +1710,7 @@ button:disabled {opacity:.57}
 .ops-recovery-footer .button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:166px;min-width:166px;max-width:166px;flex:0 0 166px;height:36px;min-height:36px;padding:0 8px;font-size:12px;white-space:nowrap}
 .ops-recovery-footer .button:focus-visible{outline:3px solid #6578cc;outline-offset:2px}
 @media(max-width:650px){.ops-recovery-footer{justify-content:space-between}.ops-recovery-header h4 small{display:block;margin-left:0}}
-/* BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | sectioned operations page */
+/* BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | sectioned operations page */
 
 /* G3-C19-E v1.5.73 — full-page operations layout and accessibility integration.
    Presentation / within-page navigation only. No changes to scheduler, Jira or Slack APIs. */
@@ -2152,3 +2152,30 @@ button:disabled {opacity:.57}
 @media(max-width:760px){.panel[data-panel="automation"] .uxr5-base-row{grid-template-columns:minmax(0,1fr);gap:7px}.uxr5b-row-actions{grid-column:auto;justify-content:flex-start;padding-left:0}.uxr5b-row-button.button{flex:1 1 100px}.uxr5-base-states{padding-left:0}.uxr5b-pending-actions{width:100%;justify-content:flex-end}}
 
 .panel[data-panel="automation"] .uxr5b-toggle span{color:#485c77}
+
+/* UX-R5-C: task-first rule hierarchy, opt-in advanced condition history. */
+.uxr5c-custom-section{margin:0 0 14px;padding:16px 18px;border:1px solid #dce5ef;border-radius:10px;background:#fff;min-width:0}
+.uxr5c-section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:12px;border-bottom:1px solid #e6edf3}
+.uxr5c-section-head h3{margin:0 0 4px;color:#253a55;font-size:17px;line-height:1.4}
+.uxr5c-section-head p{font-size:13px;line-height:1.55;color:#5b6d82;margin:0;max-width:760px}
+.uxr5c-custom-search{flex:0 1 210px;min-width:180px;font-weight:600;font-size:12px;color:#53677e}
+.uxr5c-custom-search input{margin-top:4px;width:100%;height:38px;font-size:13px}
+.uxr5c-custom-list{display:grid;min-width:0}
+.uxr5c-custom-row{display:grid;grid-template-columns:minmax(190px,1fr) minmax(150px,210px) auto;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #e7edf3;min-width:0}
+.uxr5c-custom-row:last-child{border-bottom:0}
+.uxr5c-custom-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.uxr5c-custom-info strong{font-size:14px;line-height:1.45;color:#263a55;overflow-wrap:anywhere}
+.uxr5c-custom-info small{font-size:12.5px;color:#66798d;overflow-wrap:anywhere}
+.uxr5c-custom-state{font-size:12px;color:#6b5c2b;background:#fcf8eb;border:1px solid #efe3c2;border-radius:6px;padding:4px 8px;line-height:1.4;justify-self:start}
+.uxr5c-custom-actions{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.uxr5c-custom-actions .button{height:36px;min-height:36px;padding:0 11px;font-size:12.5px;white-space:nowrap}
+.uxr5c-custom-empty{font-size:13px;color:#586b80;padding:17px 4px;margin:0;line-height:1.6}
+.uxr5c-custom-empty strong{display:block;color:#2e3d53;font-size:14px}.uxr5c-custom-empty p{margin:4px 0 0}
+.uxr5c-history{margin:0 0 18px;border:1px solid #dce4ee;border-radius:10px;background:#fbfcff;min-width:0;scroll-margin-top:86px}
+.uxr5c-history>summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:15px 17px;color:#29405b;font-size:14px;font-weight:700;line-height:1.5;list-style-position:inside}
+.uxr5c-history>summary span{color:#60758c;font-size:12.5px;font-weight:500;white-space:nowrap}
+.uxr5c-history-intro{margin:0 17px 10px;font-size:12.5px;color:#61748b;line-height:1.55}
+.uxr5c-history .ux-library-host{margin:0 12px 12px}.uxr5c-history .automation-unified-drafts{border-color:#e1e9f3;background:#fff}
+.uxr5c-history-action.button{height:34px;min-height:34px;padding:0 9px;font-size:12px}
+@media(max-width:1200px){.uxr5c-custom-row{grid-template-columns:minmax(0,1fr) auto}.uxr5c-custom-state{grid-column:1}.uxr5c-custom-actions{grid-column:2;grid-row:1/3;max-width:230px}}
+@media(max-width:760px){.uxr5c-custom-section{padding:12px}.uxr5c-section-head{align-items:stretch;flex-direction:column;gap:10px}.uxr5c-custom-search{flex:auto;min-width:0}.uxr5c-custom-row{grid-template-columns:minmax(0,1fr);gap:8px}.uxr5c-custom-state,.uxr5c-custom-actions{grid-column:1;grid-row:auto}.uxr5c-custom-actions{justify-content:flex-start;max-width:none}.uxr5c-custom-actions .button{flex:0 1 auto}.uxr5c-history>summary{flex-wrap:wrap;padding:13px}.uxr5c-history .ux-library-host{margin:0 8px 8px}}

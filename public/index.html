@@ -1,10 +1,10 @@
-<!-- BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | read-only completed Dry Run comparison, NO Jira Production Write -->
+<!-- BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | read-only completed Dry Run comparison, NO Jira Production Write -->
 <!DOCTYPE html>
 
 <html lang="ko">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>JSA Local · UX-R5-B v1.5.87</title><link href="/app.css" rel="stylesheet"/>
+<title>JSA Local · UX-R5-C v1.5.88</title><link href="/app.css" rel="stylesheet"/>
 </head>
 <body>
 <div class="shell">
@@ -332,7 +332,7 @@
 </div>
 
 <div class="ux-navigation-bar" aria-label="자동화 규칙 빠른 접근">
- <div class="ux-nav-topline"><div class="ux-nav-ident"><h3 id="ux-library-title" tabindex="-1">규칙 라이브러리</h3><span id="automation-nav-project" class="ux-nav-project">선택한 프로젝트</span><span class="ux-nav-readonly" title="로컬 초안과 읽기 전용 미리보기만 제공됩니다.">Jira 쓰기 차단</span></div>
+ <div class="ux-nav-topline"><div class="ux-nav-ident"><h3 id="ux-library-title" tabindex="-1">규칙 관리</h3><span id="automation-nav-project" class="ux-nav-project">선택한 프로젝트</span><span class="ux-nav-readonly" title="로컬 초안과 읽기 전용 미리보기만 제공됩니다.">Jira 쓰기 차단</span></div>
  <div class="ux-nav-actions"><button class="button ux-nav-secondary" data-ux-new-rule="conditions" type="button">기본 룰 조건</button><button class="button primary ux-nav-create" data-ux-new-rule="composer" type="button">+ 새 규칙 만들기</button></div></div>
  <div class="ux-nav-tablist" role="tablist" aria-label="규칙 라이브러리 기능">
  <button class="ux-nav-tab is-active" type="button" id="ux-tab-drafts" role="tab" aria-controls="ux-pane-drafts" aria-selected="true" tabindex="0" data-library-view="drafts">규칙 전체 <span class="ux-nav-count" aria-label="저장된 초안 수">초안 <span id="ux-nav-draft-total">0</span></span></button>
@@ -340,7 +340,7 @@
  </div>
 </div>
 <div id="ux-pane-drafts" class="ux-nav-pane" role="tabpanel" aria-labelledby="ux-tab-drafts" tabindex="-1">
-<!-- UX-R5-B: show the canonical base rules even when no user draft exists. Read-only status, project-owned state. -->
+<!-- UX-R5-C: show the canonical base rules even when no user draft exists. Read-only status, project-owned state. -->
 <section class="uxr5-base-section" aria-labelledby="uxr5-base-title">
   <div class="uxr5-base-heading"><div><h3 id="uxr5-base-title">기본 제공 룰 <span id="uxr5-base-total" class="uxr5-base-count">6개</span></h3>
     <p>현재 프로젝트의 기본 룰과 Dry Run 평가 대상 상태입니다. Jira 실제 적용 상태가 아닙니다.</p></div>
@@ -354,18 +354,32 @@
   <p id="uxr5b-feedback" class="uxr5b-feedback" role="status" aria-live="polite" hidden></p>
   <div id="uxr5-base-list" class="uxr5-base-list" role="list" aria-label="프로젝트별 기본 제공 룰 목록"></div>
 </section>
-<div class="ux-library-host"><section class="content-group automation-unified-drafts"><div class="section-subtitle"><h3>저장된 조건·사용자 규칙 초안</h3><p>기본 제공 룰은 위에서 항상 확인할 수 있습니다. 저장된 규칙에서 <strong>템플릿 저장</strong>으로 나만의 템플릿을 등록할 수 있습니다. 두 종류의 초안을 한 목록에서 확인할 수 있습니다. <strong>수정</strong>은 기존 초안을 변경하고, <strong>복제</strong>는 별도 새 초안을 생성합니다.</p></div><div class="automation-draft-toolbar" aria-label="저장된 규칙 찾기">
+<!-- UX-R5-C: primary saved custom rule library, distinct from base RULE condition history. -->
+<section class="uxr5c-custom-section" aria-labelledby="uxr5c-custom-title">
+  <div class="uxr5c-section-head">
+    <div><h3 id="uxr5c-custom-title">사용자 정의 규칙 <span id="uxr5c-custom-count" class="uxr5-base-count">조회 중</span></h3>
+    <p>저장된 사용자 규칙 초안입니다. 저장만으로 예약 실행 또는 Jira 실제 변경에 연결되지 않습니다.</p></div>
+    <label for="uxr5c-custom-query" class="uxr5c-custom-search">규칙 찾기<input id="uxr5c-custom-query" type="search" autocomplete="off" placeholder="이름으로 검색" /></label>
+  </div>
+  <div id="uxr5c-custom-list" class="uxr5c-custom-list" role="list" aria-live="polite"></div>
+</section>
+<!-- UX-R5-C: optional advanced area; existing draft management controls and APIs are unchanged. -->
+<details id="uxr5c-history" class="uxr5c-history">
+  <summary id="uxr5c-history-summary">기본 룰 조건 이력 · 고급 초안 관리 <span id="uxr5c-history-count">조건 조회 중</span></summary>
+  <p class="uxr5c-history-intro">현재 Dry Run에 사용되는 최신 기본 룰 조건과 이전 버전을 구분합니다. 이전 조건을 수정하거나 재저장하면 다음 평가에 사용되는 조건이 달라질 수 있습니다. 사용자 규칙은 위 목록에서 관리할 수 있습니다.</p>
+<div class="ux-library-host"><section class="content-group automation-unified-drafts"><div class="section-subtitle"><h3>조건 이력 상세 목록</h3><p>현재 조건과 과거에 저장한 조건을 검색하고 관리합니다. 현재 조건을 삭제·재저장하면 다음 Dry Run에 적용되는 조건이 달라질 수 있습니다.</p></div><div class="automation-draft-toolbar" aria-label="저장된 규칙 찾기">
  <label for="automation-draft-query">초안 검색<input id="automation-draft-query" type="search" autocomplete="off" placeholder="규칙 이름 또는 기본 RULE ID"/></label>
- <label for="automation-draft-type">작성 방식<select id="automation-draft-type"><option value="ALL">전체 유형</option><option value="conditions">기본 룰 활용</option><option value="composer">사용자 정의 룰</option></select></label>
+ <label for="automation-draft-type">작성 방식<select id="automation-draft-type"><option value="ALL">전체 유형</option><option value="conditions" selected>기본 룰 조건</option><option value="composer">사용자 정의 룰</option></select></label>
  <label for="automation-draft-usage">현재 상태<select id="automation-draft-usage"><option value="ALL">전체 상태</option><option value="BASE_CURRENT">기본 룰 현재 조건</option><option value="BASE_PREVIOUS">기본 룰 이전 조건</option><option value="COMPOSER_DRAFT">신규 룰 저장 초안</option></select></label>
  <label for="automation-draft-sort">정렬<select id="automation-draft-sort"><option value="RECENT">최근 저장순</option><option value="NAME">이름순</option></select></label>
  <button class="button" id="automation-draft-reset" type="button">검색·필터 초기화</button>
  <span id="automation-draft-count" class="automation-draft-count" role="status" aria-live="polite">저장 0건 · 표시 0건</span>
 </div><p id="automation-draft-state-count" class="automation-draft-state-count" role="status" aria-live="polite">기본 룰 현재 조건 0 · 이전 조건 0 · 신규 룰 초안 0</p><p class="automation-draft-help"><strong>수정</strong>: 기존 초안 업데이트 · <strong>복제</strong>: 별도 새 초안 작성 · <strong>삭제</strong>: 로컬 초안 제거. <strong>기본 룰 현재 조건</strong>은 다음 기본 RULE Dry Run에 참조되며, 삭제·재저장 시 최신 조건이 바뀔 수 있습니다. <strong>신규 룰 초안</strong>은 실제 실행에 연결되지 않습니다. Jira 변경은 차단됩니다.</p>
 <div id="automation-draft-list" class="rules-list" aria-live="polite">저장된 초안 없음</div></section></div>
+</details>
 </div>
 <div id="ux-pane-templates" class="ux-nav-pane" role="tabpanel" aria-labelledby="ux-tab-templates" tabindex="-1" hidden>
- <div class="ux-template-toolbar"><div><h3>규칙 템플릿</h3><p>예시 또는 내 템플릿을 선택하면 저장되지 않은 새 초안으로 열립니다.</p></div><div class="ux-template-filters" role="group" aria-label="템플릿 종류 필터"><button type="button" class="is-active" data-template-filter="ALL" aria-pressed="true">전체</button><button type="button" data-template-filter="BUILTIN" aria-pressed="false">기본 제공 4종</button><button type="button" data-template-filter="CUSTOM" aria-pressed="false">내 템플릿</button></div></div>
+ <div class="ux-template-toolbar"><div><h3>규칙 템플릿</h3><p>새 사용자 규칙을 만들 때 사용하는 시작점입니다. 템플릿 자체는 Dry Run 대상이나 실행 규칙이 아닙니다.</p></div><div class="ux-template-filters" role="group" aria-label="템플릿 종류 필터"><button type="button" class="is-active" data-template-filter="ALL" aria-pressed="true">전체</button><button type="button" data-template-filter="BUILTIN" aria-pressed="false">기본 제공 4종</button><button type="button" data-template-filter="CUSTOM" aria-pressed="false">내 템플릿</button></div></div>
 <section class="ux-library-quickstart" aria-label="템플릿에서 시작">
  <div><h3>빠른 시작</h3><p>자주 사용하는 자동화를 선택하면 새 미저장 규칙으로 열립니다.</p></div>
  <div class="ux-starter-choices">

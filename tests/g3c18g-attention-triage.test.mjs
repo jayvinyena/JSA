@@ -25,7 +25,7 @@ test('new triage region belongs to existing operations overview; no extra page o
  assert.match(css,/\.ops-attention-list\{display:grid/);
  assert.doesNotMatch(segment,/\bapi\(|\bfetch\(|XMLHttpRequest|localStorage|sessionStorage|\bPOST\b|\bPUT\b|\bDELETE\b/);
  assert.match(server,/productionWritesEnabled:false/);assert.match(server,/writeJson\(res,403/);
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
 });
 test('no fault stays neutral and uses the selected project, never counts foreign runs',()=>{
  const h=harness({runs:[run('foreign','ERROR','P2'),run('good','SUCCESS')]});h.render();

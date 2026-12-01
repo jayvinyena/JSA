@@ -1,4 +1,4 @@
-/** BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | presentation and navigation contract (no Jira write) */
+/** BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | presentation and navigation contract (no Jira write) */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -28,5 +28,5 @@ test('G3C19E: navigation is local and read-only; production writes blocked',()=>
  assert.ok(section.includes('target.focus({preventScroll:true})'));
  assert.ok(section.includes('region.scrollIntoView'));
  assert.doesNotMatch(section,/\b(fetch|api|POST|PUT|DELETE)\s*\(/);
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
 });

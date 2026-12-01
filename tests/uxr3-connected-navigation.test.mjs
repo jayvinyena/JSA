@@ -37,7 +37,7 @@ test('UX-R3 navigation and actions exist once, preserve data stores and Jira wri
  assert.match(js,/renderDryRunCompareOptions\(\)/);
  assert.match(js,/const pending=uxr3PendingCompare;/);
  assert.match(css,/\.uxr3-review-actions/);
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
  assert.match(server,/productionWritesEnabled:false/);
  assert.match(server,/writeJson\(res,403/);
 });

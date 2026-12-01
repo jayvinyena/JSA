@@ -6,7 +6,7 @@ test('G3-C8 GET metadata / CSRF / input validation / production writes still for
  const proc=spawn(process.execPath,['dist/server.mjs'],{cwd:new URL('..',import.meta.url),env:{...process.env,JSA_PORT:String(port),JSA_DATA_DIR:dir,JSA_JIRA_API_TOKEN:'',JSA_JIRA_EMAIL:''},stdio:'ignore'});
  try{
   let ready=false;for(let i=0;i<55;i++){try{if((await fetch(origin+'/api/health')).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,70));}assert.ok(ready);
-  const health=await (await fetch(origin+'/api/health')).json();assert.equal(health.buildMarker,'JSA_LOCAL_UXR5B_V1_5_87_20261201');assert.equal(health.productionWritesEnabled,false);
+  const health=await (await fetch(origin+'/api/health')).json();assert.equal(health.buildMarker,'JSA_LOCAL_UXR5C_V1_5_88_20261201');assert.equal(health.productionWritesEnabled,false);
   const ac=await (await fetch(origin+'/api/accounts')).json();assert.deepEqual(ac.accounts,[]);
   const valid={name:'x',siteUrl:'https://team.atlassian.net',email:'x@example.com',authMode:'classic',cloudId:'',token:'DUMMY'};
   const req=(body,headers={})=>fetch(origin+'/api/accounts',{method:'POST',headers:{'content-type':'application/json','x-jsa-client':'local-ui',...headers},body:JSON.stringify(body)});

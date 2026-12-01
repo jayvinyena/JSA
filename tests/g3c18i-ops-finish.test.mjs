@@ -21,7 +21,7 @@ test('I1 new controls remain inside operations, and marker is updated',()=>{
  assert.match(html,/id="ops-attention-toggle"[^>]+aria-controls="ops-attention-list"/);
  assert.match(html,/예약·Slack은 앱 전체, Dry Run은 현재 프로젝트 기준/);
  assert.match(html,/Run 중단 · 진행 확인/);
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
 });
 test('I2 serious errors precede in-progress and paused warnings, with stable within-severity order',()=>{
  const h=setup();h.render([run('running','RUNNING'),run('paused','PAUSED'),run('error','ERROR')]);

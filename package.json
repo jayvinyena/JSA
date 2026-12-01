@@ -1,9 +1,9 @@
 {
   "name": "jsa-local-first-automation",
-  "version": "1.5.87",
+  "version": "1.5.88",
   "private": true,
   "type": "module",
-  "description": "JSA Local UX-R5-B base-rule direct management and guarded local activation, preserving read-only workflow; Jira production writes disabled",
+  "description": "JSA Local UX-R5-C base-rule direct management and guarded local activation, preserving read-only workflow; Jira production writes disabled",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.mjs",

@@ -1,4 +1,4 @@
-/** BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | Read-only candidate diff contract */
+/** BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | Read-only candidate diff contract */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync,rmSync} from 'node:fs';

@@ -1,4 +1,4 @@
-/* BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | focused action-button geometry and safety */
+/* BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | focused action-button geometry and safety */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,7 +6,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const css=read('public/app.css');
 const js=read('public/app.js');
 const html=read('public/index.html');
-const marker='JSA_LOCAL_UXR5B_V1_5_87_20261201';
+const marker='JSA_LOCAL_UXR5C_V1_5_88_20261201';
 const patch=css.slice(css.indexOf('/* G3-C18-I HF1 v1.5.67'));
 test('HF1 shared 166px action-button width applies to list actions and footer toggle',()=>{
   assert.ok(patch.includes('.ops-attention-item .button,'));

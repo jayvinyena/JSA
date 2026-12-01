@@ -29,7 +29,7 @@ test('editing and review layouts share a clear heading without changing buttons'
   assert.match(html,new RegExp('id="'+id+'"'));
 });
 test('local draft modes and production write block remain explicit',()=>{
- assert.match(domain,/1\.5\.87-uxr5b-rules-direct-management/);
+ assert.match(domain,/1\.5\.88-uxr5c-rule-library-structure/);
  assert.match(server,/productionWritesEnabled:false/);
  assert.match(server,/writeJson\(res,403/);
  assert.doesNotMatch(js,/\/api\/composed-rules\/apply/);

@@ -79,7 +79,7 @@ test('DEMO remains 8 sample issues, Jira production API returns 403, no real Jir
   assert.equal(data.productionWritesEnabled,false);assert.equal(data.executable,false);
   const denied=await post('/api/production/execute',{});assert.equal(denied.status,403);
   const health=await(await fetch(origin+'/api/health')).json();assert.equal(health.productionWritesEnabled,false);
-  assert.equal(health.buildMarker,'JSA_LOCAL_UXR5B_V1_5_87_20261201');
+  assert.equal(health.buildMarker,'JSA_LOCAL_UXR5C_V1_5_88_20261201');
  }finally{child.kill('SIGTERM');await new Promise(r=>setTimeout(r,130));rmSync(dir,{recursive:true,force:true});}
 });
 

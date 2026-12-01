@@ -1,4 +1,4 @@
-﻿# JSA Local G3-C20-D SHA-256 verifier (Windows PowerShell 5.1+)
+﻿# JSA Local UX-R5-C SHA-256 verifier (Windows PowerShell 5.1+)
 # BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -23,4 +23,4 @@ foreach ($line in (Get-Content -LiteralPath $manifest -Encoding UTF8)) {
   if ($actual -ne $expected) { throw "SHA256_MISMATCH: $relative" }
   $checked++
 }
-Write-Host "[PASS] JSA_UXR5B_SHA256_VERIFIED files=$checked" -ForegroundColor Green
+Write-Host "[PASS] JSA_UXR5C_SHA256_VERIFIED files=$checked" -ForegroundColor Green

@@ -1,6 +1,6 @@
-/** BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | Dry Run aggregate comparison, no production Jira writes */
-export const VERSION = '1.5.87-uxr5b-rules-direct-management';
-export const BUILD_MARKER = 'JSA_LOCAL_UXR5B_V1_5_87_20261201';
+/** BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | Dry Run aggregate comparison, no production Jira writes */
+export const VERSION = '1.5.88-uxr5c-rule-library-structure';
+export const BUILD_MARKER = 'JSA_LOCAL_UXR5C_V1_5_88_20261201';
 
 export interface ProfileInput {
   sourceMode?: 'JIRA'|'DEMO';

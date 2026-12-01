@@ -1,4 +1,4 @@
-/** BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | read-only empty and unknown operations states */
+/** BUILD_MARKER: JSA_LOCAL_UXR5C_V1_5_88_20261201 | read-only empty and unknown operations states */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -27,7 +27,7 @@ test('K1 compact guide belongs to the existing summary and has labeled, responsi
  assert.match(css,/\.ops-next-check-item \.button\{[^}]*width:166px/);
  assert.match(css,/height:36px/);
  assert.match(css,/@media\(max-width:650px\)\{\.ops-next-check-item/);
- assert.match(domain,/JSA_LOCAL_UXR5B_V1_5_87_20261201/);
+ assert.match(domain,/JSA_LOCAL_UXR5C_V1_5_88_20261201/);
 });
 test('K2 schedule OFF and zero current-project records are different states, never autopopulated',()=>{
  const h=setup();h.render(h.settings(false),{runs:[]});
