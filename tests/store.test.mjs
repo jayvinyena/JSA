@@ -1,0 +1,7 @@
+/** BUILD_MARKER: JSA_LOCAL_G3_V1_3_0_20261105 */
+import test from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';
+import {Store} from '../dist/store.mjs';import {validateProfile} from '../dist/domain.mjs';
+test('SQLite profile CRUD and read-only inspection ledger survive reopen',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'jsa-g1-'));const input=validateProfile({name:'A',jiraBaseUrl:'https://demo.atlassian.net',projectKey:'DEMO',extraJql:'',startDateField:'customfield_10015',dueDateField:'duedate',milestoneField:'fixVersions',targetMilestone:'',doneStatuses:[],progressStatuses:[],excludedStatuses:[],allowedEditorEmails:[],allowedEditorDisplayNames:[],enabledRules:['RULE-001']});
+ try{let store=new Store(dir);const profile=store.createProfile(input);assert.equal(store.listProfiles().length,2);const run=store.startInspection(profile);store.finishInspection(run.id,1,false,[{key:'DEMO-1',summary:'test'}]);store.updateProfile(profile.id,{...input,name:'B'});store.close();store=new Store(dir);assert.equal(store.getProfile(profile.id).name,'B');assert.equal(store.getInspections()[0].status,'SUCCESS');assert.equal(store.getInspections()[0].issues[0].key,'DEMO-1');assert.equal(store.deleteProfile(profile.id),true);store.close();}finally{rmSync(dir,{recursive:true,force:true});}
+});
