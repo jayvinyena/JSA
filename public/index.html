@@ -1,0 +1,450 @@
+<!-- BUILD_MARKER: JSA_LOCAL_UXR5B_V1_5_87_20261201 | read-only completed Dry Run comparison, NO Jira Production Write -->
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>JSA Local · UX-R5-B v1.5.87</title><link href="/app.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><div class="header-identity"><span aria-hidden="true" class="header-pulse"></span><div><span class="header-kicker">LOCAL AUTOMATION STUDIO</span><strong>Jira Automation Workspace</strong></div></div><div class="top-meta"><span aria-hidden="true" class="runtime-dot"></span><span class="status-chip" id="auth-status">연결 상태 확인 중</span><span class="readonly" title="로컬 초안 저장은 가능하며 Jira 일감 변경은 차단됩니다.">Jira 변경 차단</span></div></header>
+<section id="launcher-screen" class="jsa-launcher" aria-labelledby="launcher-title" hidden>
+  <div class="launcher-card">
+    <div class="launcher-eyebrow">JSA LOCAL · 프로젝트 선택</div>
+    <h1 id="launcher-title">어떤 Jira 프로젝트에서 작업할까요?</h1>
+    <p class="launcher-description">연결된 계정과 프로젝트 프로필을 선택한 다음 자동화 워크스페이스에 진입합니다. 선택만으로 Jira 데이터를 조회하거나 변경하지 않습니다.</p>
+    <div class="launcher-section-title">사용 가능한 프로젝트 프로필</div>
+    <div id="launcher-profiles" class="launcher-profiles" role="group" aria-label="프로젝트 프로필 목록"></div>
+    <div id="launcher-selection" class="launcher-selection" role="status" aria-live="polite">프로젝트를 선택하세요.</div>
+    <button class="button primary launcher-primary" id="launcher-enter" type="button" disabled>선택한 프로젝트 열기</button>
+    <div class="launcher-secondary">
+      <button class="button" id="launcher-new-profile" type="button">새 프로젝트 설정</button>
+      <button class="button" id="launcher-accounts" type="button">Jira 계정 관리</button>
+    </div>
+    <p class="launcher-footnote">API 토큰은 Windows 사용자 보안 저장소에 유지됩니다. Jira 실제 변경은 현재 차단됩니다.</p>
+  </div>
+</section>
+<div class="layout" id="workspace-layout">
+<aside class="sidebar">
+<div class="side-rail-title"><span class="side-sigil">J</span><div><strong>JSA Local</strong><small>Automation Workspace</small></div></div>
+<div class="sidebar-context"><span>현재 작업 환경</span><strong id="sidebar-current-project">프로젝트 미선택</strong><button type="button" id="sidebar-back-to-launcher">프로젝트 변경 · 시작 화면</button></div>
+<div class="sidebar-scroll">
+  <!-- UX-R1: four task-oriented primary destinations; all original panels remain accessible via contextual links. -->
+  <nav class="uxr1-primary-nav" aria-label="주요 업무 메뉴">
+    <div class="nav-group"><div class="nav-group-label">업무 메뉴</div>
+      <button class="active" aria-current="page" data-tab="automation" type="button"><span class="uxr1-nav-symbol" aria-hidden="true">01</span><span>규칙</span></button>
+      <button aria-current="false" data-tab="dryrun" type="button"><span class="uxr1-nav-symbol" aria-hidden="true">02</span><span>Dry Run</span></button>
+      <button aria-current="false" data-tab="operations" type="button"><span class="uxr1-nav-symbol" aria-hidden="true">03</span><span>운영</span></button>
+      <button aria-current="false" data-tab="config" type="button"><span class="uxr1-nav-symbol" aria-hidden="true">04</span><span>설정</span></button>
+    </div>
+  </nav>
+  <p class="uxr1-nav-help">기본 룰 참조 · Jira 조회 · 계정 관리 · 조회 기록은 각 업무 화면의 보조 메뉴에서 열 수 있습니다.</p>
+
+  <details class="sidebar-projects"><summary>프로필 빠른 전환</summary>
+    <div class="sidebar-heading"><span>등록된 프로젝트</span><button class="small-button" id="add-profile" type="button">+ 추가</button></div>
+    <div class="profile-list" id="profile-list"><p class="empty">등록된 프로젝트가 없습니다.</p></div>
+  </details>
+</div><div class="sidebar-bottom"><span class="runtime-caption"><span aria-hidden="true" class="runtime-dot"></span>LOCAL RUNTIME</span><details class="runtime-details"><summary>앱 정보 · 빌드</summary><span id="build-marker">—</span></details><p>Jira 변경은 차단되어 있습니다.<br/>로컬 초안과 설정 저장은 가능합니다.</p></div></aside>
+<main class="main">
+<div class="page-head"><button id="workspace-home" class="workspace-home" type="button">← 프로젝트 선택 화면</button><div class="page-heading"><div class="workspace-trail"><span>Workspace</span><span class="crumb-angle">/</span><span id="page-section">자동화 규칙</span></div><div class="page-head-row"><div><h1 id="page-title">자동화 규칙</h1><p class="subline" id="page-desc">규칙을 로컬 초안으로 관리하고 변경 영향을 미리 확인합니다. Jira 변경은 차단됩니다.</p></div><div class="current-context"><span>현재 프로젝트</span><strong id="header-project">프로젝트 없음</strong></div></div></div></div>
+<!-- G3-C18-E: contextual, scroll-independent navigation for existing operational views. -->
+<nav id="workspace-quick-nav" class="workspace-quick-nav" aria-label="현재 작업 영역의 빠른 이동" hidden>
+  <div class="workspace-quick-title"><strong id="workspace-quick-title">검증 및 운영</strong><span id="workspace-quick-description">관련 기능을 한 번에 전환합니다.</span></div>
+  <div class="workspace-quick-links" id="workspace-quick-links">
+    <button type="button" data-workspace-view="automation" hidden>규칙</button>
+    <button type="button" data-workspace-view="rules" hidden>기본 룰 참조</button>
+    <button type="button" data-workspace-view="dryrun" hidden>Dry Run</button>
+    <button type="button" data-workspace-view="history" hidden>Jira 조회 기록</button>
+    <button type="button" data-workspace-view="operations" hidden>운영 상태</button>
+    <button type="button" data-workspace-view="inspect" hidden>Jira 연결·조회 진단</button>
+    <button type="button" data-workspace-view="config" hidden>프로젝트 설정</button>
+    <button type="button" data-workspace-view="accounts" hidden>Jira 계정</button>
+  </div>
+  <!-- G3-C18-J: always-available within-page navigation while operations is open. -->
+  <div id="ops-section-jump" class="ops-section-jump" role="group" aria-label="예약 실행 · Slack 화면 내 이동" hidden>
+    <span class="ops-section-jump-label">이 화면에서 바로 이동</span>
+    <button type="button" class="ops-section-jump-button" data-ops-section="summary" aria-current="location" aria-controls="ops-overview-title">운영 상태</button>
+    <button type="button" class="ops-section-jump-button" data-ops-section="records" aria-current="false" aria-controls="ops-records-title">확인·기록</button>
+    <button type="button" class="ops-section-jump-button" data-ops-section="diagnostic" aria-current="false" aria-controls="ops-diagnostic-title">운영 진단</button>
+    <button type="button" class="ops-section-jump-button" data-ops-section="settings" aria-current="false" aria-controls="ops-settings-title">예약·Slack 설정</button>
+  </div>
+</nav>
+<div class="alert" hidden="" id="alert" role="status"></div>
+<section class="panel" data-panel="accounts" hidden="">
+<div class="section-title"><div><h2>Jira 계정 관리</h2><p>사이트·이메일·API 토큰을 한 번 등록한 뒤 프로젝트별로 선택합니다. 토큰은 Windows 사용자 DPAPI로 암호화해 보관합니다.</p></div><span class="hint">G3-C8 · 로컬 보안 저장</span></div>
+<div class="account-layout"><div class="account-list-pane"><div class="account-title"><strong>저장된 계정</strong><button class="button" id="a-new" type="button">+ 계정 추가</button></div><div id="account-list" class="account-list"><p class="empty">등록된 계정이 없습니다.</p></div><p class="field-note">토큰은 목록과 로그에 표시되지 않습니다. 계정을 삭제하려면 연결된 프로젝트에서 먼저 해제하세요.</p></div>
+<form id="account-form" class="account-form">
+  <h3 id="account-form-title">새 Jira 계정</h3>
+  <div class="form-grid"><label>계정 별칭 <span>*</span><input id="a-name" required maxlength="80" placeholder="예: 내 Jira" autocomplete="off" /></label><label>이메일 <span>*</span><input id="a-email" required type="email" maxlength="254" placeholder="user@example.com" autocomplete="off" /></label></div>
+  <label>Jira 사이트 주소 <span>*</span><input id="a-site" required placeholder="https://example.atlassian.net" autocomplete="off"/></label>
+  <div class="form-grid"><label>API 토큰 종류<select id="a-mode"><option value="classic">일반 API 토큰</option><option value="scoped">범위 지정 API 토큰</option></select></label><label id="a-cloud-row" hidden>Cloud ID (범위 지정 필수)<input id="a-cloud" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off"/></label></div>
+  <label>API 토큰 <span id="a-token-required">*</span><input id="a-token" type="password" autocomplete="new-password" placeholder="새 계정 등록 시 필수" /></label>
+  <p class="field-note" id="a-token-note">토큰은 Windows 현재 사용자 계정으로 암호화합니다. DB에는 토큰을 저장하지 않습니다.</p>
+  <div class="footer-actions"><button id="a-save" class="button primary" type="submit">계정 저장</button><button id="a-test" class="button" type="button" hidden>연결 다시 확인</button><button id="a-delete" class="button danger-text" type="button" hidden>계정 삭제</button></div>
+  <div class="result-summary" id="account-feedback" role="status" aria-live="polite">아직 등록된 계정이 없습니다.</div>
+</form></div>
+</section>
+<section class="panel" data-panel="operations" hidden="">
+<div class="section-title"><div><h2>예약 실행 · Slack 알림</h2><p>영업일 예약 Dry Run과 Slack 결과 알림의 상태를 확인하고 설정합니다. Jira 실제 변경은 차단됩니다.</p></div><span class="hint">읽기 전용 · READ ONLY</span></div>
+<!-- G3-C19-D: regroup the operations page into distinct visual sections without changing any read-only / settings behavior. -->
+<section class="ops-cluster ops-cluster-overview" aria-labelledby="ops-overview-title">
+  <div class="ops-cluster-heading">
+    <div>
+      <div class="ops-cluster-titleline"><span class="ops-cluster-number" aria-hidden="true">01</span><h3 id="ops-overview-title" tabindex="-1">운영 상태 한눈에 보기</h3></div>
+      <p>예약·Dry Run·Slack의 최근 상태를 요약합니다.</p>
+    </div>
+    <span class="ops-overview-refreshed" id="ops-overview-refreshed">상태 조회 전</span>
+  </div>
+  <section class="ops-overview">
+    <div class="ops-overview-grid" aria-label="운영 상태 요약">
+      <div class="ops-overview-stat" data-tone="neutral"><span>예약 Dry Run</span><strong id="ops-overview-schedule">조회 중</strong><small id="ops-overview-schedule-detail">앱 실행 중 · 영업일에만 동작</small></div>
+      <div class="ops-overview-stat" id="ops-overview-last-box" data-tone="neutral"><span>최근 예약 결과</span><strong id="ops-overview-last">조회 중</strong><small id="ops-overview-last-detail">예약 실행 기록 없음</small></div>
+      <div class="ops-overview-stat" id="ops-overview-run-box" data-tone="neutral"><span>현재 프로젝트 최근 Dry Run</span><strong id="ops-overview-run">조회 중</strong><small id="ops-overview-run-detail">최근 실행 결과를 조회합니다</small></div>
+      <div class="ops-overview-stat" id="ops-overview-attention-box" data-tone="neutral"><span>Run 중단 · 진행 확인</span><strong id="ops-overview-attention">조회 중</strong><small id="ops-overview-attention-detail">현재 프로젝트 최근 기록 기준</small></div>
+    </div>
+    <div class="ops-overview-foot"><p id="ops-overview-slack">Slack 알림 상태 확인 중</p><div class="ops-overview-actions"><button type="button" class="button" id="ops-overview-open-runs">Dry Run 기록 보기</button><button type="button" class="button" id="ops-overview-settings">예약 설정으로 이동</button></div></div>
+  </section>
+</section>
+<section class="ops-cluster ops-cluster-records" aria-labelledby="ops-records-title">
+  <div class="ops-cluster-heading ops-cluster-subheading">
+    <div>
+      <div class="ops-cluster-titleline"><span class="ops-cluster-number" aria-hidden="true">02</span><h3 id="ops-records-title" tabindex="-1">확인 및 기록</h3></div>
+      <p>조치가 필요한 항목과 최근 실행 기록을 확인합니다.</p>
+    </div>
+  </div>
+  <section class="ops-next-check" id="ops-next-check" aria-labelledby="ops-next-check-title" hidden>
+    <div class="ops-next-check-header"><div><h4 id="ops-next-check-title">기록이 보이지 않을 때 확인</h4><p>설정 및 최근 조회 범위에서 확인된 안내입니다.</p></div></div>
+    <div class="ops-next-check-list" id="ops-next-check-list" role="list" aria-live="polite"></div>
+  </section>
+  <section class="ops-attention" aria-labelledby="ops-attention-title">
+    <div class="ops-attention-header"><div><h4 id="ops-attention-title">확인이 필요한 항목 <span id="ops-attention-count" aria-live="polite">조회 중</span></h4><p>오류 우선 · 예약·Slack은 앱 전체, Dry Run은 현재 프로젝트 기준</p></div></div>
+    <div id="ops-attention-list" class="ops-attention-list" role="list" aria-live="polite"><p class="ops-overview-empty">확인 필요 항목을 조회 중입니다.</p></div>
+    <div class="ops-attention-footer"><p id="ops-attention-boundary" class="ops-attention-boundary" hidden>최근 40건 이력 기준입니다.</p><button type="button" class="button ops-attention-toggle" id="ops-attention-toggle" aria-controls="ops-attention-list" aria-expanded="false" hidden>더 보기</button></div>
+  </section>
+  <div class="ops-overview-recent"><h4>최근 Dry Run <small>현재 프로젝트 · 최근 조회한 기록 최대 40건 중 최신 3건</small></h4><div class="ops-overview-recent-list" id="ops-overview-recent-list" role="list"><p class="ops-overview-empty">최근 실행 기록 확인 중</p></div></div>
+  <p class="ops-overview-feedback" id="ops-overview-feedback" role="status" aria-live="polite" hidden></p>
+</section>
+<section class="ops-cluster ops-cluster-diagnostic" aria-labelledby="ops-diagnostic-title">
+  <div class="ops-cluster-heading ops-cluster-subheading">
+    <div>
+      <div class="ops-cluster-titleline"><span class="ops-cluster-number" aria-hidden="true">03</span><h3 id="ops-diagnostic-title" tabindex="-1">운영 진단</h3></div>
+      <p>권장 조치 순서와 공유용 점검 요약을 확인합니다.</p>
+    </div>
+  </div>
+  <details class="ops-acceptance" id="ops-acceptance">
+    <summary>진단 상세 열기 <span>권장 조치 · 점검 요약</span></summary>
+    <p>조회 결과만 사용하며, 진단 화면에서 실행하거나 설정을 저장하지 않습니다.</p>
+    <section class="ops-recovery" aria-labelledby="ops-recovery-title">
+      <div class="ops-recovery-header"><h4 id="ops-recovery-title">권장 확인 순서 <small>우선 3건 표시</small></h4><span id="ops-recovery-status" role="status" aria-live="polite">조회 전</span></div>
+      <div class="ops-recovery-list" id="ops-recovery-list" role="list" aria-live="polite"><p class="ops-recovery-empty">운영 상태 조회 후 권장 순서가 표시됩니다.</p></div>
+      <div class="ops-recovery-footer" id="ops-recovery-footer" hidden>
+        <span id="ops-recovery-count" aria-live="polite"></span>
+        <button type="button" class="button" id="ops-recovery-toggle" aria-expanded="false" aria-controls="ops-recovery-list">나머지 항목 보기</button>
+      </div>
+    </section>
+    <label class="ops-acceptance-label" for="ops-acceptance-text">운영 점검 요약</label>
+    <textarea id="ops-acceptance-text" readonly spellcheck="false" rows="11" aria-describedby="ops-acceptance-help">상태 조회 전입니다.</textarea>
+    <div class="ops-acceptance-actions">
+      <small id="ops-acceptance-help">필요할 때만 수동으로 복사합니다. Jira/Slack 실행이나 설정 저장은 일어나지 않습니다.</small>
+      <button id="ops-acceptance-copy" type="button" class="button">점검 요약 복사</button>
+    </div>
+    <p id="ops-acceptance-feedback" role="status" aria-live="polite" hidden></p>
+  </details>
+</section>
+<form id="ops-form" aria-labelledby="ops-settings-title" class="ops-settings-shell">
+<div class="ops-settings-header"><div><div class="ops-cluster-titleline"><span class="ops-cluster-number" aria-hidden="true">04</span><h3 id="ops-settings-title" tabindex="-1">예약·Slack 설정</h3></div><p>예약 실행 시각과 Slack 알림을 설정합니다. 변경은 저장 버튼을 누른 뒤 적용됩니다.</p></div></div>
+<div class="ops-action-guide" id="ops-action-guide" role="status" aria-live="polite" tabindex="-1" hidden>
+  <div><strong id="ops-action-guide-title">설정 확인 안내</strong><p id="ops-action-guide-text"></p></div>
+  <button type="button" class="button" id="ops-action-guide-close">안내 닫기</button>
+</div>
+<div class="ops-config-grid"><div class="config-block"><div class="config-block-title"><span>4.1</span><div><h3>영업일 예약 실행</h3><p>한국 시간 · 월요일~금요일 · 앱을 실행해 둔 동안에만 동작</p></div></div>
+<label class="scope-check"><input id="ops-enabled" type="checkbox"/><span>예약 실행 사용 <small>초기값 OFF · Windows 앱이 꺼져 있으면 실행되지 않음</small></span></label>
+<div class="form-grid"><label>실행 프로젝트<select id="ops-profile"><option value="">프로젝트 선택</option></select></label><label>실행 시각 (한국 시간)<input id="ops-time" type="time" value="08:30" required/></label></div>
+<label>일감 조회 상한<select id="ops-limit"><option value="100">100건</option><option value="1000">1,000건</option><option value="3000" selected>3,000건</option></select></label>
+<div class="inline-note">동시에 하나의 Dry Run만 실행할 수 있습니다. 다른 Run이 진행 중이면 그날 예약 실행은 건너뜁니다. 중단된 Run은 Dry Run 화면에서 이어서 진행할 수 있습니다.</div></div>
+<div class="config-block"><div class="config-block-title"><span>4.2</span><div><h3>Slack 알림</h3><p>완료·실패 요약만 전송하며 Jira 일감 내용이나 API 토큰은 전송하지 않습니다.</p></div></div>
+<label class="scope-check"><input id="ops-slack-enabled" type="checkbox"/><span>Slack 결과 알림 사용</span></label>
+<label class="scope-check"><input id="ops-notify-manual" type="checkbox"/><span>수동 Dry Run 완료도 알림 <small>기본 OFF</small></span></label>
+<label>Slack Incoming Webhook URL <small>변경할 때만 입력 · Windows DPAPI 암호화 저장</small><input id="ops-webhook" type="password" autocomplete="new-password" placeholder="https://hooks.slack.com/services/..."></label>
+<label class="scope-check"><input id="ops-clear-webhook" type="checkbox"/><span>저장된 Webhook 삭제</span></label>
+<p class="field-note" id="ops-secret-status">Webhook 등록 상태 확인 중</p></div></div>
+<div class="footer-actions"><button class="button primary" id="ops-save" type="submit">예약·알림 설정 저장</button><button class="button" id="ops-slack-test" type="button">Slack 테스트 메시지 전송</button><button class="button" id="ops-refresh" type="button">상태 새로고침</button></div>
+<div class="result-summary" id="ops-feedback" role="status" aria-live="polite">설정을 확인하고 저장하세요.</div>
+<div class="result-summary" id="ops-status" role="status" aria-live="polite">예약 실행 내역 없음</div>
+</form>
+</section>
+<section class="panel" data-panel="config" hidden="">
+<div class="section-title"><div><h2 id="form-title">새 프로젝트 등록</h2><p>계정은 [Jira 계정 관리]에서 등록합니다. API 토큰은 SQLite에 저장하지 않습니다.</p></div><span class="hint">설정 프로필</span></div>
+<form id="profile-form">
+<div class="config-block"><div class="config-block-title"><span>01</span><div><h3>연결 정보</h3><p>Jira 프로젝트 범위와 조회 조건</p></div></div><div class="form-grid"><label>프로필 이름 <span>*</span><input id="p-name" maxlength="100" placeholder="예: 프로젝트 N 운영" required=""/></label><label>프로젝트 키 <span>*</span><input id="p-key" maxlength="21" placeholder="예: DEMO" required=""/></label></div><label>Jira 연결 계정 <small>등록된 계정을 선택하면 Jira 사이트 주소를 자동 사용합니다</small><select id="p-account"><option value="">미지정 · 기존 실행 CMD 인증 사용</option></select></label><div id="p-site-info" class="profile-site-info" role="status" aria-live="polite" hidden></div><label id="p-url-row">Jira Cloud URL <span>*</span><small>기존 CMD 인증 프로필에서만 입력</small><input id="p-url" placeholder="https://example.atlassian.net" required=""/></label><label>추가 JQL 조건 <small>선택 · 프로젝트 조건은 자동으로 붙습니다</small><input id="p-jql" placeholder="예: statusCategory != Done"/></label></div><div class="config-block"><div class="config-block-title"><span>02</span><div><h3>필드 및 상태 매핑</h3><p>프로젝트별 날짜 · 상태 규칙</p></div></div><div class="form-grid"><label>시작일 필드<input id="p-start" placeholder="customfield_10015"/></label><label>기한 필드<input id="p-due" placeholder="duedate"/></label></div><div class="form-grid"><label>마일스톤 필드<input id="p-milestone-field" placeholder="fixVersions"/></label><label>대상 마일스톤<input id="p-milestone" placeholder="예: M4 (Pre-Production)"/></label></div><label class="scope-check"><input id="p-scope-milestone" type="checkbox"/> <span>이 마일스톤 일감만 Dry Run 조회 대상으로 제한 <small>선택 사항 · 정확한 수정 버전 이름 필요 · 기존 설정에는 영향 없음</small></span></label><div class="form-grid"><label>완료 상태명 <small>쉼표 구분</small><input id="p-done" placeholder="완료,Done"/></label><label>진행 중 상태명 <small>쉼표 구분</small><input id="p-progress" placeholder="진행 중,In Progress"/></label></div><label>집계 제외 상태명 <small>쉼표 구분</small><input id="p-excluded" placeholder="Hold,Spec Out"/></label></div><div class="config-block"><div class="config-block-title"><span>03</span><div><h3>변경 보호 · 실행 규칙</h3><p>수정 허용 사용자와 기본 룰</p></div></div><div class="form-grid"><label>날짜 수정 허용 이메일 <small>쉼표 구분</small><input id="p-allowed-email" placeholder="name@example.com"/></label><label>허용 표시 이름 <small>쉼표 구분</small><input id="p-allowed-name" placeholder="Automation for Jira"/></label></div><fieldset class="rule-config"><legend>프로젝트 규칙 선택 <small>기본 룰 Dry Run 활성</small></legend><div class="rule-checks" id="profile-rule-checkboxes"></div></fieldset><div class="inline-note">기본 룰 활성화 설정은 프로젝트별로 보존됩니다. 기본 제공 룰을 읽기 전용으로 평가합니다. Jira 변경 이력 미확보 시 날짜 후보는 안전하게 SKIP합니다.</div></div><div class="footer-actions"><button class="button primary" id="save-profile" type="submit">프로필 저장</button><button class="button danger-text" hidden="" id="delete-profile" type="button">프로필 삭제</button></div><div class="profile-save-feedback" id="profile-save-feedback" data-kind="idle" role="status" aria-live="polite" aria-atomic="true">입력한 내용을 저장하면 이곳에 결과가 표시됩니다.</div></form>
+</section>
+<section class="panel" data-panel="inspect" hidden="">
+<div class="section-title"><div><h2>Jira 연결 및 일감 조회</h2><p>조회 요청만 실행합니다. 상태·일정·컴포넌트 변경 요청은 보내지 않습니다.</p></div><span class="hint">읽기 전용</span></div>
+<div class="inspect-tools"><span>선택된 프로젝트</span><strong id="selected-profile-name">프로젝트 없음</strong><button class="button" id="connection-test" type="button">Jira 연결 테스트</button></div>
+<div class="inspect-tools"><label class="inline-field">조회 상한 <select id="inspection-limit"><option value="25">25건</option><option selected="" value="100">100건</option><option value="300">300건</option><option value="1000">1,000건</option></select></label><button class="button primary" id="run-inspection" type="button">조회 검증 실행</button></div>
+<div class="code-line"><span>실제 조회 JQL</span><code id="scoped-jql">—</code></div>
+<div class="result-summary" id="inspect-summary">프로필을 선택한 후 연결 테스트를 진행하세요.</div>
+<div class="table-wrap"><table><thead><tr><th>일감</th><th>요약</th><th>유형</th><th>상태</th><th>상위</th><th>시작일</th><th>기한</th><th>컴포넌트</th></tr></thead><tbody id="issue-rows"><tr><td class="empty-cell" colspan="8">조회 내역이 없습니다.</td></tr></tbody></table></div>
+</section>
+<section class="panel" data-panel="dryrun" hidden><div class="section-title"><div><h2>자동화 Dry Run</h2><p>실행은 한 번에, 결과 검토는 변경 후보부터. Jira 데이터는 변경하지 않습니다.</p></div><span class="hint">읽기 전용 · 실제 변경 0건</span></div><div class="ops-action-guide ops-run-guide" id="dry-attention-guide" role="status" aria-live="polite" tabindex="-1" hidden>
+  <div><strong id="dry-attention-guide-title">운영 확인 항목에서 이동했습니다.</strong><p id="dry-attention-guide-text"></p></div>
+  <button type="button" class="button" id="dry-attention-guide-back">운영 상태로 돌아가기</button>
+</div><div aria-label="Dry Run 진행 단계" class="dry-surface-nav">
+<div class="dry-stage-track"><span data-flow-step="prepare"><b>1</b> 실행 준비</span><i aria-hidden="true">›</i><span data-flow-step="execute"><b>2</b> 평가 진행</span><i aria-hidden="true">›</i><span data-flow-step="review"><b>3</b> 결과 검토</span></div>
+<div class="dry-page-actions">
+  <div class="uxr1-dry-quick" role="group" aria-label="Dry Run 업무 바로 가기">
+    <button class="button" type="button" data-uxr1-dry="prepare">실행 준비</button>
+    <button class="button" type="button" id="uxr2-result-shortcut" data-uxr1-dry="review" disabled title="선택한 완료 Run이 있으면 결과로 이동합니다">현재 결과</button>
+    <button class="button" type="button" data-uxr1-dry="history">지난 실행</button>
+    <button class="button" type="button" data-uxr1-dry="compare">실행 비교</button>
+    <button class="button" type="button" id="uxr3-operations-shortcut">운영 상태</button>
+  </div>
+  <button class="button" hidden="" id="dry-new-run" type="button">새 실행 준비</button>
+  <button class="button" id="run-history-shortcut" type="button">지난 실행 보기</button>
+</div></div><div class="dry-workflow-screen" id="dry-workflow-screen"><div aria-live="polite" class="dry-flow-message" hidden="" id="dry-flow-message" role="status"></div><section class="content-group run-setup-group"><div class="content-group-heading"><h3>실행 준비</h3><p>선택한 규칙과 조회 범위를 확인한 뒤 직접 실행합니다.</p></div><div class="dry-controls"><div class="inspect-tools">
+<span>실행할 프로젝트</span><strong id="dry-profile-name">프로젝트 없음</strong>
+<label class="inline-field">평가할 룰<select id="dry-rule-select"><option value="">조회 관찰 전용</option></select></label>
+<label class="inline-field">조회 상한 <select id="dry-limit"><option value="100">100건</option><option selected="" value="1000">1,000건</option><option value="3000">3,000건</option><option value="10000">10,000건</option></select></label>
+<button class="button primary" id="dry-create" type="button">Dry Run 실행</button>
+</div><div aria-atomic="true" aria-live="polite" class="run-creation-feedback" data-kind="idle" hidden="" id="dry-create-feedback" role="status">실행 상태가 이곳에 표시됩니다.</div><details class="dry-setup-more"><summary>조회 대상 미리 확인 · 상세 옵션</summary><div class="dry-setup-more-body"><button class="button" id="dry-scope-estimate" type="button">대상 건수 미리 확인</button><div aria-live="polite" class="run-creation-feedback" data-kind="idle" hidden="" id="dry-scope-estimate-feedback" role="status">Jira의 예상 대상 수와 적용된 JQL을 확인할 수 있습니다.</div></div></details></div></section><section aria-labelledby="selected-run-heading" class="content-group selected-run-group">
+<div class="content-group-heading"><h3 id="selected-run-heading">진행 중인 실행</h3><p>진행 상황을 확인합니다. 중지한 Run은 언제든 이어서 실행할 수 있습니다.</p></div>
+<div aria-label="현재 Run 상태" class="run-status-bar"><span class="run-status-pill" data-state="none" id="run-status-pill">선택 없음</span><span id="run-stage-label">Run을 선택하세요</span></div><div aria-live="polite" class="run-context-status run-id-subtle" id="run-context-status" role="status">선택한 Run이 없습니다. 새 Dry Run을 만들거나 실행 이력에서 선택하세요.</div>
+<div class="inspect-tools">
+<button class="button primary" disabled="" id="dry-resume-all" type="button">이어서 실행</button><button class="button" disabled="" id="dry-stop-auto" type="button">진행 중지</button>
+</div><details class="dry-debug-controls"><summary>고급 제어 · 단계 실행 / 취소 / 새로고침</summary><div class="dry-debug-buttons"><button class="button" disabled="" id="dry-next" type="button">선택 실행 1단계 진행</button><button class="button danger-text" disabled="" id="dry-cancel" type="button">선택 실행 취소</button><button class="button" id="dry-refresh" type="button">새로고침</button></div></details>
+<div aria-label="Jira 데이터 평가 진행" aria-valuetext="진행 중" class="dry-progress-track" role="progressbar"><div class="dry-progress-shimmer"></div></div><div aria-live="polite" class="run-creation-feedback" data-kind="idle" id="dry-progress" role="status">실행을 선택하면 현재 단계·처리 건수·재개 상태가 표시됩니다.</div>
+</section><section class="content-group run-summary-group"><div class="content-group-heading"><h3>실행 결과</h3><p>변경 후보와 평가 규모를 확인합니다.</p></div><div aria-label="실행 결과 요약" class="metrics" id="run-metrics"><div class="metric"><span class="metric-name">조회 일감</span><strong id="metric-issues">—</strong><small>스냅샷 기준</small></div><div class="metric"><span class="metric-name">평가 일감</span><strong id="metric-evaluated">—</strong><small>규칙 평가</small></div><div class="metric metric-good"><span class="metric-name">변경 후보</span><strong id="metric-proposed">—</strong><small>실제 반영 없음</small></div><div class="metric"><span class="metric-name">제외 · 변경 불필요</span><strong id="metric-skipped">—</strong><small>사유 확인 가능</small></div><div class="metric metric-safe"><span class="metric-name">Jira 실제 변경</span><strong>0</strong><small>안전 모드</small></div></div><div aria-live="polite" class="inline-note" id="dry-reason-summary">기본 룰의 제외 사유 집계가 표시됩니다.</div></section><section aria-labelledby="run-results-heading" class="content-group run-results-group">
+<div class="content-group-heading"><h3 id="run-results-heading" tabindex="-1">변경 후보</h3><p>조치 대상부터 보여줍니다. 전체 판정과 제외 사유는 필터에서 확인하세요.</p></div>
+<div class="dry-view" data-dry-view="eval"><div class="table-toolbar"><div class="table-toolbar-title dry-strong-title"><strong>변경 후보 목록</strong><small>변경 전·후를 비교하고, 행을 선택하면 판정 근거를 확인할 수 있습니다.</small></div><div class="table-tools"><label class="search-field"><span class="sr-only">일감 또는 규칙 검색</span><input autocomplete="off" id="eval-search" placeholder="일감 · 규칙 검색"/></label><label class="sr-only" for="eval-filter">판정 필터</label><select aria-label="판정 필터" id="eval-filter"><option value="ALL">전체 판정</option><option selected="" value="PROPOSED">변경 후보</option><option value="SKIP">제외 · 변경 불필요</option></select><span aria-live="polite" class="table-count" id="eval-visible-count"></span></div></div><div class="table-wrap"><table><thead><tr><th>일감</th><th>규칙</th><th>작업</th><th>필드</th><th>변경 전</th><th>변경 후보</th><th>결과</th><th>사유</th></tr></thead><tbody id="dry-eval-rows"><tr><td class="empty-cell" colspan="8">평가할 룰을 선택하고 Dry Run을 시작하세요.</td></tr></tbody></table></div><p class="no-match" hidden="" id="eval-no-match">현재 페이지에 일치하는 결과가 없습니다. 필터를 변경하거나 다음 페이지를 확인하세요.</p><div class="inspect-tools" style="justify-content:space-between; margin-top:16px">
+<div style="display:flex; align-items:center; gap:8px"><button class="button" id="dry-eval-prev" type="button">이전 100건</button>
+<span id="dry-eval-page" style="font-size:12px;color:#617385">0건</span>
+<button class="button" id="dry-eval-next" type="button">다음 100건</button></div>
+</div></div></section><div class="dry-review-next"><div><strong>완료된 Run을 검토하고 다음 단계로 이동</strong><span>이 Run 비교는 비교 화면의 입력값만 준비합니다. 집계 비교와 CSV 저장은 직접 실행합니다.</span></div><div class="uxr3-review-actions"><button class="button" id="uxr3-compare-selected" type="button" disabled>이 Run 비교</button><button class="button" id="dry-open-check" type="button">현재값·안전 점검</button></div></div><details class="dry-advanced-stack" id="dry-advanced">
+<summary class="dry-advanced-summary">상세 검증 및 고급 정보 <span class="advanced-summary-help">원본 JQL · 읽기 전용 재확인 · 운영판 비교</span></summary>
+<div class="advanced-content"><p class="advanced-intro">일반 Dry Run에는 열 필요가 없습니다. 현재 Run의 범위와 운영 전환 가능성을 점검할 때만 사용하세요.</p><details class="raw-observed-info"><summary>조회 스냅샷 · 원본 일감 보기</summary><div class="dry-view"><h3 class="minor-heading">Work Ledger · 조회 관찰 기록 <small>최대 100행 미리보기 · 원본 조회 내역</small></h3><div class="table-wrap"><table><thead><tr><th>일감</th><th>유형</th><th>상태</th><th>상위</th><th>시작일</th><th>기한</th><th>판정</th></tr></thead><tbody id="dry-work-rows"><tr><td class="empty-cell" colspan="7">결과가 없습니다.</td></tr></tbody></table></div></div></details>
+<details class="raw-run-info"><summary>실행 원본 정보 · 적용 JQL 보기</summary><div class="result-summary" id="dry-summary">실행을 생성하거나 이전 실행을 선택하세요.</div><div aria-live="polite" class="scope-evidence" id="dry-run-scope" role="status">실행을 선택하면 실행 당시의 JQL·마일스톤 필터·조회 상한이 표시됩니다.</div></details><details class="scope-disclosure" id="g3c14-release" open=""><summary>운영 전환 사전점검 · G3-C14 (읽기 전용)</summary><div class="inline-note"><strong>실제 Jira 변경 차단 유지.</strong> 완료된 기본 규칙 Run의 범위·이력·후보 충돌을 검사합니다. 사전점검 통과는 운영 반영 승인이 아닙니다.</div><div class="preflight-run-target" id="preflight-run-target">대상 Run: 선택되지 않음</div><div class="inspect-tools"><button class="button" disabled="" id="g3c14-check" type="button">현재 선택된 Run 점검</button><button class="button" disabled="" id="g3c15-recheck" type="button">Jira 현재값 재확인 (읽기 전용)</button></div><div aria-live="polite" class="run-creation-feedback" data-kind="idle" id="g3c15-feedback" role="status">G3-C14 사전점검 통과 후 현재값을 확인할 수 있습니다.</div><div class="inline-note" hidden="" id="g3c15-details"></div><div aria-live="polite" class="run-creation-feedback" data-kind="idle" id="g3c14-feedback" role="status">완료된 기본 규칙 Dry Run을 위에서 명시적으로 선택해 주세요.</div><div class="inline-note" hidden="" id="g3c14-checks"></div></details><details class="scope-disclosure" id="g3c16c-mock-panel"><summary>모의 실행 검증 · G3-C16C (Jira 변경 0건)</summary><div class="inline-note"><strong>로컬 모의 실행 전용입니다.</strong> 완료된 Run의 G3-C15 최신값 확인으로 만든 검토 원장을 모의 승인한 뒤 SQLite 복사값에만 순서대로 적용합니다. 실제 Jira 쓰기 권한이나 운영 승인으로 사용되지 않습니다.</div><div class="inspect-tools"><button class="button" id="mock-approve" disabled type="button">로컬 모의 실행 승인</button><button class="button" id="mock-step" disabled type="button">1건 모의 실행·검증</button><button class="button" id="mock-pause" disabled type="button">중단</button><button class="button" id="mock-resume" disabled type="button">재개</button><button class="button danger-text" id="mock-cancel" disabled type="button">모의 실행 종료</button></div><div id="mock-feedback" class="run-creation-feedback" data-kind="idle" aria-live="polite">완료된 Run을 선택하고 Jira 현재값 재확인을 실행하세요.</div><div id="mock-commands" class="inline-note" hidden></div></details><details class="advanced-compare"><summary>고급 검증 도구 · 운영판 동등성 비교 (필요할 때만 열기)</summary><section aria-labelledby="parity-heading" class="content-group parity-panel">
+<div class="content-group-heading"><h3 id="parity-heading">운영판 동등성 비교 · G3-C7</h3><p>운영 Apps Script의 실행 당시 설정 증거와 Jira_Automation_Work CSV/TSV를 검증한 후에만 후보값을 비교합니다. Jira 변경은 없습니다.</p></div>
+<section aria-label="G3-C7 운영판 실행 조건 입력" class="g3c7-contract">
+<div class="section-subtitle"><h3>1단계 · 운영판 실행 조건 확인</h3><p>운영 Apps Script에서 같은 시점에 생성한 <strong>DRY_RUN 실행</strong>의 설정 정보를 JSON으로 입력하세요. 아래 값은 로컬 실행에서 자동 복사하지 않습니다. JSON 스키마는 docs/G3C7_OPERATING_META_TEMPLATE.json을 참조하세요.</p></div>
+<label class="parity-label" for="g3c7-meta-file">운영판 실행 조건 JSON 파일 선택</label><input accept=".json,application/json" id="g3c7-meta-file" type="file"/>
+<label class="parity-label" for="g3c7-operating-meta">운영판 Run 조건 JSON · 직접 확인한 정보만 입력</label>
+<textarea id="g3c7-operating-meta" placeholder='{"runId":"...","site":"https://example.atlassian.net","project":"DEMO","jql":"...","targetMilestone":"...","mode":"DRY_RUN",...}' rows="7" spellcheck="false"></textarea>
+<div class="parity-actions"><button class="button" id="g3c7-precheck" type="button">비교 조건 사전점검</button><span class="parity-help">기존 G3-C6 사전점검과 별개로 운영판 Run 조건을 비교합니다.</span></div>
+<div aria-live="polite" class="parity-feedback" data-kind="idle" id="g3c7-feedback" role="status">현재 운영판·로컬 Run의 프로젝트, JQL, 마일스톤, 활성 RULE, 매핑, 실행 범위가 일치하는지 확인하세요.</div>
+<div class="g3c7-checks" id="g3c7-checks">비교 조건 확인 전</div>
+</section>
+<div class="parity-layout">
+<div class="parity-input-pane">
+<label class="parity-label" for="parity-file">2단계 · 운영판 Work Dry Run 파일 선택</label><input accept=".csv,.tsv,.json,text/csv,text/tab-separated-values,application/json" id="parity-file" type="file"/><label class="parity-label" for="parity-input">운영판 Work CSV/TSV 붙여넣기</label>
+<textarea id="parity-input" placeholder="run_id	action_order	phase	issue_key	...	rule_id
+운영판 Jira_Automation_Work의 헤더를 포함하여 붙여넣으세요." rows="6" spellcheck="false"></textarea>
+<label class="parity-checkbox"><input id="parity-scope-confirm" type="checkbox"/><span>두 Dry Run의 프로젝트·JQL·활성 규칙·필드 매핑·실행 시점 조건을 직접 대조했습니다.</span></label>
+<div class="parity-actions"><button class="button primary" id="parity-compare" type="button">조건 확인 후 후보값 비교</button><button class="button" disabled="" id="parity-export" type="button">비교 결과 CSV 저장</button></div><div aria-atomic="true" aria-live="polite" class="parity-feedback" data-kind="idle" id="parity-feedback" role="status">운영판 CSV/TSV를 불러온 뒤 후보값을 비교하세요. 오류 및 완료 결과는 여기에 표시됩니다.</div>
+<p class="parity-help">운영판에서 <strong>한 Run의 DRY_RUN/SKIP 행</strong>만 내보내세요. G3-C7에서 설정 조건 불일치 또는 실제 변경 행을 확인하면 후보값 비교가 차단됩니다. 데이터는 로컬 PC에서 처리하며, 운영판 원본 전체는 DB에 저장하지 않습니다.</p>
+</div>
+<aside aria-label="비교 검토 기준" class="parity-hints">
+<h4>비교 전에 확인</h4>
+<p>현재 선택한 실행이 <strong>기본 RULE-001~006 · SUCCESS / COMPLETE</strong>여야 합니다.</p>
+<p>동일 일감·동일 규칙·동일 필드의 <strong>변경 후보</strong>만 대조하며, 일반 SKIP까지 완전 동등성을 주장하지 않습니다.</p>
+<p>후보값이 전부 일치해도, 실제 Jira 스냅샷·권한·설정까지 동일함이 입증되기 전에는 <strong>최종 PASS가 아닙니다.</strong></p>
+</aside>
+</div>
+<div aria-live="polite" class="parity-summary" id="parity-summary">비교 결과가 아직 없습니다.</div>
+<section aria-label="G3-C4 실사이트 사전 점검" class="content-group live-preflight-panel">
+<div class="section-subtitle"><h3>실사이트 범위·사전 점검 · G3-C6</h3><p>선택한 기본 룰 Dry Run의 Jira 연결·필드 ID·실행 범위를 읽기 전용으로 확인합니다. DEMO에서는 실행할 수 없습니다.</p></div>
+<div class="parity-actions"><button class="button" id="live-preflight-run" type="button">실제 Jira 읽기 점검</button><button class="button" disabled="" id="live-preflight-export" type="button">점검 결과 CSV 저장</button></div>
+<div aria-live="polite" class="parity-feedback" id="live-preflight-feedback" role="status">실제 Jira 프로젝트의 완료된 기본 룰 Dry Run을 선택하세요.</div>
+<div aria-live="polite" class="scope-evidence" id="live-scope-summary" role="status">선택한 Run의 실제 조회 범위는 Dry Run 결과 영역에서 확인할 수 있습니다.</div>
+<div class="parity-triage-checks" id="live-preflight-checks">점검 기록 없음</div>
+<p class="parity-help">최소 JQL 표본과 Jira 필드 목록만 조회하며 Jira 일감 수정은 수행하지 않습니다. 인증정보와 조회한 원문은 SQLite에 저장하지 않습니다.</p>
+</section>
+<section aria-label="G3-C3 규칙별 차이 분석" class="parity-triage-panel" id="parity-triage-panel">
+<div class="section-subtitle"><h3>실사이트 검증 준비 · G3-C3</h3><p>규칙별 차이와 필요한 증거를 구분합니다. 후보값 일치만으로 최종 PASS를 표시하지 않습니다.</p></div>
+<div class="parity-triage-state" id="parity-triage-state" role="status">비교를 완료하면 증거 준비 상태와 RULE별 검수 항목이 표시됩니다.</div>
+<div class="parity-triage-grid">
+<div><h4>검증 근거 확인</h4><div class="parity-triage-checks" id="parity-triage-checks">비교 기록 없음</div></div>
+<div><h4>RULE별 비교 요약</h4><div class="parity-triage-checks" id="parity-triage-rules">비교 기록 없음</div></div>
+</div>
+<div class="parity-triage-actions"><button class="button" disabled="" id="parity-triage-export" type="button">검수 항목 CSV 저장</button><span>차이 원인을 조사한 후 같은 범위의 Dry Run으로 재검증하세요.</span></div>
+<div class="table-wrap parity-triage-table"><table><thead><tr><th>일감</th><th>규칙</th><th>필드</th><th>우선순위</th><th>확인 항목</th></tr></thead><tbody id="parity-triage-rows"><tr><td class="empty-cell" colspan="5">비교 결과가 없습니다.</td></tr></tbody></table></div>
+</section>
+<div class="parity-history-row"><label class="inline-field">이전 비교 기록<select id="parity-history"><option value="">기록 없음</option></select></label><button class="button" id="parity-load" type="button">불러오기</button></div>
+<div class="parity-table-tools"><label><input checked="" id="parity-diff-only" type="checkbox"/> 차이만 보기</label><span id="parity-count">0건</span></div>
+<div class="table-wrap parity-table-wrap"><table><thead><tr><th>일감</th><th>규칙</th><th>필드</th><th>판정</th><th>운영판 후보</th><th>독립형 후보</th><th>차이 사유</th></tr></thead><tbody id="parity-rows"><tr><td class="empty-cell" colspan="7">운영판 자료를 입력해 비교하세요.</td></tr></tbody></table></div>
+</section></details><details class="scope-disclosure"><summary>읽기 전용 평가 범위 및 주의사항</summary><div class="inline-note" role="note"><strong>범위 안내:</strong> 현재 버전의 <code>PROPOSED</code>는 실제 Jira 변경이 아닌 후보값입니다. 기본 RULE-001~006도 평가할 수 있습니다. 실제 Jira 변경 이력과 계층 정보를 읽기 전용으로 확보하며, 정보를 확인할 수 없는 경우에는 안전하게 SKIP합니다. 기존 자동화의 완전한 동등성은 미검증입니다.</div></details><details class="core-quickpath-disclosure"><summary>처음 사용하는 경우 · 계정·프로젝트 설정 안내</summary><div aria-label="기본 운영 흐름" class="core-quickpath"><div class="core-quickpath-heading"><strong>기본 운영 순서</strong><span>계정 연결 → 프로젝트 설정 → RULE-001~006 Dry Run</span></div><div class="core-quickpath-actions"><button class="button" data-quick-tab="accounts" type="button">계정 관리</button><button class="button" data-quick-tab="config" type="button">프로젝트 설정</button><span aria-live="polite" id="core-setup-status" role="status">프로젝트 설정을 확인하세요.</span></div></div></details></div></details></div><section class="dry-history-screen" hidden="" id="dry-history-screen">
+<div class="dry-history-head"><div><h3>지난 실행</h3><p>완료된 실행을 선택하면 해당 결과로 돌아갑니다.</p></div><button class="button" id="dry-history-back" type="button">← 현재 화면으로</button></div>
+<div class="dry-history-toolbar"><label for="dry-history-filter">보기<select id="dry-history-filter"><option selected="" value="COMPLETE">완료한 Run</option><option value="ALL">전체 Run</option></select></label></div>
+<div class="run-selection-row"><label for="run-choice">이전 Run 직접 선택</label><select id="run-choice"><option value="">실행을 선택하세요</option></select>
+</div><!-- G3-C20-A: bounded, in-memory metadata comparison; no write and no additional API request. -->
+<section class="dry-compare" aria-labelledby="dry-compare-title">
+  <div class="dry-compare-head"><div><h4 id="dry-compare-title" tabindex="-1">완료된 Dry Run 비교</h4><p>동일 프로젝트의 완료된 두 Run 집계 변화를 확인합니다. 일감별 변경이나 Jira 실제 적용을 의미하지 않습니다.</p></div><span class="dry-compare-tag">읽기 전용</span></div>
+  <div class="dry-compare-controls">
+    <label for="dry-compare-before">기준 실행 (이전)<select id="dry-compare-before"><option value="">완료된 Run을 선택하세요</option></select></label>
+    <label for="dry-compare-after">비교 실행 (이후)<select id="dry-compare-after"><option value="">완료된 Run을 선택하세요</option></select></label>
+    <button class="button" id="dry-compare-action" type="button" disabled>집계 비교</button>
+  </div>
+  <div class="dry-compare-result" id="dry-compare-result" role="status" aria-live="polite">완료된 Run 2건을 선택하면 집계 변화를 확인할 수 있습니다.</div>
+  <!-- G3-C20-B: explicit opt-in, read-only candidate detail. Never triggers a Dry Run or Jira change. -->
+  <div class="dry-compare-detail-toolbar">
+    <button type="button" class="button" id="dry-compare-detail-action" disabled>일감별 후보 차이 확인</button>
+    <small>집계 비교 후 선택 · 저장된 평가 후보만 조회</small>
+  </div>
+  <section class="dry-compare-detail" id="dry-compare-detail" aria-labelledby="dry-compare-detail-title" hidden>
+    <div class="dry-compare-detail-head">
+      <div><h5 id="dry-compare-detail-title">변경 후보 상세 비교</h5><p>신규·소멸·후보값 변경을 구분합니다. 일감 생성·삭제 또는 Jira 실제 반영을 뜻하지 않습니다.</p></div>
+    </div>
+    <!-- G3-C20-C: explicit search is applied to the full validated local diff BEFORE server pagination. -->
+    <form class="dry-compare-detail-search" id="dry-compare-detail-search" aria-label="변경 후보 검색과 필터">
+      <label for="dry-compare-detail-issue">일감 키 검색<input id="dry-compare-detail-issue" type="search" maxlength="80" autocomplete="off" spellcheck="false" placeholder="예: DEMO-1234"/></label>
+      <label for="dry-compare-detail-rule">규칙명 검색<input id="dry-compare-detail-rule" type="search" maxlength="120" autocomplete="off" spellcheck="false" placeholder="예: RULE-001"/></label>
+      <label for="dry-compare-detail-kind">변화 유형<select id="dry-compare-detail-kind"><option value="ALL">전체 차이</option><option value="NEW">새 후보</option><option value="REMOVED">소멸 후보</option><option value="VALUE_CHANGED">후보값 변경</option></select></label>
+      <div class="dry-compare-detail-search-actions"><button type="submit" class="button primary" id="dry-compare-detail-search-submit">검색</button><button type="button" class="button" id="dry-compare-detail-search-reset">초기화</button></div>
+    </form>
+    <p class="dry-compare-detail-help">검색은 현재 페이지가 아닌 두 Run의 검증된 후보 차이 전체에서 적용됩니다. 검색 버튼 또는 Enter로 실행합니다.</p>
+    <div id="dry-compare-detail-status" role="status" aria-live="polite">일감별 결과를 읽는 중입니다.</div>
+    <!-- G3-C20-D: explicit export of ALL matching differences, with comparison context. -->
+    <div class="dry-compare-export-bar">
+      <div class="dry-compare-export-context"><strong>CSV 검토 범위</strong><small>현재 적용된 검색 조건의 전체 결과를 저장합니다. 일감 키·후보값 등 업무 정보가 포함됩니다.</small><div class="dry-compare-export-scope" role="status" aria-live="polite" aria-atomic="true"><span id="dry-compare-export-state" data-status="idle">검색 실행 전</span><span id="dry-compare-export-scope">검색 실행 후 적용된 조건과 전체 건수가 표시됩니다.</span></div></div>
+      <button type="button" class="button" id="dry-compare-export" disabled>현재 조건 전체 CSV 저장</button>
+    </div>
+    <p id="dry-compare-export-feedback" class="dry-compare-export-feedback" role="status" aria-live="polite" hidden></p>
+    <div class="dry-compare-detail-scroll"><table aria-label="Dry Run 변경 후보 상세 비교"><thead><tr><th>구분</th><th>일감</th><th>규칙 · 필드</th><th>기준 실행 후보값</th><th>비교 실행 후보값</th></tr></thead><tbody id="dry-compare-detail-rows"></tbody></table></div>
+    <div class="dry-compare-detail-pager"><button type="button" class="button" id="dry-compare-detail-prev" disabled>이전</button><span id="dry-compare-detail-page">0 / 0</span><button type="button" class="button" id="dry-compare-detail-next" disabled>다음</button></div>
+  </section>
+</section>
+<div class="dry-view"><h3 class="minor-heading">최근 실행 <small>행을 선택하면 상세 결과를 표시합니다</small></h3><div class="table-wrap"><table><thead><tr><th>시작</th><th>프로젝트</th><th>상태</th><th>단계</th><th>스냅샷</th><th>Work</th><th>비고</th></tr></thead><tbody id="dry-run-rows"><tr><td class="empty-cell" colspan="7">실행 이력이 없습니다.</td></tr></tbody></table></div></div></section>
+</section><section class="panel" data-panel="history" hidden="">
+<div class="section-title"><div><h2>조회 실행 이력</h2><p>SQLite에 저장된 최근 30회 읽기 전용 검증 이력입니다.</p></div><button class="button" id="refresh-history" type="button">새로고침</button></div>
+<div class="table-wrap"><table><thead><tr><th>시작 시각</th><th>프로젝트</th><th>결과</th><th>조회 건수</th><th>종료 시각</th><th>비고</th></tr></thead><tbody id="history-rows"><tr><td class="empty-cell" colspan="6">조회 이력이 없습니다.</td></tr></tbody></table></div>
+</section>
+<section class="panel automation-workspace" data-panel="automation" hidden>
+<div class="section-title"><div><h2>자동화 규칙</h2><p>기본 룰 활용과 새 룰 만들기를 같은 흐름으로 구성합니다. 모든 설정은 로컬 초안이며 Jira 실제 변경은 차단됩니다.</p></div><span class="hint">초안 관리 · Jira 변경 차단</span></div>
+<div id="automation-library-screen" class="automation-screen automation-library-screen">
+<div class="uxr1-workstrip" role="group" aria-label="자주 사용하는 업무 바로 가기">
+  <div class="uxr1-workstrip-intro"><strong>다음 작업</strong><span>규칙은 위의 ‘새 규칙 만들기’에서 작성하고, 저장 후 검증을 이어가세요.</span></div>
+  <div class="uxr1-workstrip-actions">
+    <button class="button" type="button" data-uxr1-action="dry-new">Dry Run 실행 준비</button>
+    <button class="button" type="button" data-uxr1-action="dry-compare">지난 실행 비교</button>
+    <button class="button" type="button" data-uxr1-action="operations">운영 상태</button>
+    <button class="button uxr1-reference" type="button" data-uxr1-action="reference">기본 룰 참조</button>
+  </div>
+</div>
+
+<div class="ux-navigation-bar" aria-label="자동화 규칙 빠른 접근">
+ <div class="ux-nav-topline"><div class="ux-nav-ident"><h3 id="ux-library-title" tabindex="-1">규칙 라이브러리</h3><span id="automation-nav-project" class="ux-nav-project">선택한 프로젝트</span><span class="ux-nav-readonly" title="로컬 초안과 읽기 전용 미리보기만 제공됩니다.">Jira 쓰기 차단</span></div>
+ <div class="ux-nav-actions"><button class="button ux-nav-secondary" data-ux-new-rule="conditions" type="button">기본 룰 조건</button><button class="button primary ux-nav-create" data-ux-new-rule="composer" type="button">+ 새 규칙 만들기</button></div></div>
+ <div class="ux-nav-tablist" role="tablist" aria-label="규칙 라이브러리 기능">
+ <button class="ux-nav-tab is-active" type="button" id="ux-tab-drafts" role="tab" aria-controls="ux-pane-drafts" aria-selected="true" tabindex="0" data-library-view="drafts">규칙 전체 <span class="ux-nav-count" aria-label="저장된 초안 수">초안 <span id="ux-nav-draft-total">0</span></span></button>
+ <button class="ux-nav-tab" type="button" id="ux-tab-templates" role="tab" aria-controls="ux-pane-templates" aria-selected="false" tabindex="-1" data-library-view="templates">템플릿 <span id="ux-nav-template-total" class="ux-nav-count">4</span></button>
+ </div>
+</div>
+<div id="ux-pane-drafts" class="ux-nav-pane" role="tabpanel" aria-labelledby="ux-tab-drafts" tabindex="-1">
+<!-- UX-R5-B: show the canonical base rules even when no user draft exists. Read-only status, project-owned state. -->
+<section class="uxr5-base-section" aria-labelledby="uxr5-base-title">
+  <div class="uxr5-base-heading"><div><h3 id="uxr5-base-title">기본 제공 룰 <span id="uxr5-base-total" class="uxr5-base-count">6개</span></h3>
+    <p>현재 프로젝트의 기본 룰과 Dry Run 평가 대상 상태입니다. Jira 실제 적용 상태가 아닙니다.</p></div>
+    <button class="button" type="button" id="uxr5-open-rule-settings">프로젝트별 ON/OFF 설정</button>
+  </div>
+  <p id="uxr5-base-context" class="uxr5-base-context" role="status" aria-live="polite">프로젝트 정보를 조회 중입니다.</p>
+  <div id="uxr5b-pending" class="uxr5b-pending" hidden aria-label="기본 룰 활성화 변경사항">
+    <div><strong id="uxr5b-pending-title">변경사항 저장 전</strong><p>ON/OFF 변경은 저장 버튼을 누르기 전까지 적용되지 않습니다. 저장된 설정은 다음 Dry Run부터 적용되며 Jira 변경은 없습니다.</p></div>
+    <div class="uxr5b-pending-actions"><button type="button" class="button" id="uxr5b-cancel">변경 취소</button><button type="button" class="button primary" id="uxr5b-save">활성 상태 저장</button></div>
+  </div>
+  <p id="uxr5b-feedback" class="uxr5b-feedback" role="status" aria-live="polite" hidden></p>
+  <div id="uxr5-base-list" class="uxr5-base-list" role="list" aria-label="프로젝트별 기본 제공 룰 목록"></div>
+</section>
+<div class="ux-library-host"><section class="content-group automation-unified-drafts"><div class="section-subtitle"><h3>저장된 조건·사용자 규칙 초안</h3><p>기본 제공 룰은 위에서 항상 확인할 수 있습니다. 저장된 규칙에서 <strong>템플릿 저장</strong>으로 나만의 템플릿을 등록할 수 있습니다. 두 종류의 초안을 한 목록에서 확인할 수 있습니다. <strong>수정</strong>은 기존 초안을 변경하고, <strong>복제</strong>는 별도 새 초안을 생성합니다.</p></div><div class="automation-draft-toolbar" aria-label="저장된 규칙 찾기">
+ <label for="automation-draft-query">초안 검색<input id="automation-draft-query" type="search" autocomplete="off" placeholder="규칙 이름 또는 기본 RULE ID"/></label>
+ <label for="automation-draft-type">작성 방식<select id="automation-draft-type"><option value="ALL">전체 유형</option><option value="conditions">기본 룰 활용</option><option value="composer">사용자 정의 룰</option></select></label>
+ <label for="automation-draft-usage">현재 상태<select id="automation-draft-usage"><option value="ALL">전체 상태</option><option value="BASE_CURRENT">기본 룰 현재 조건</option><option value="BASE_PREVIOUS">기본 룰 이전 조건</option><option value="COMPOSER_DRAFT">신규 룰 저장 초안</option></select></label>
+ <label for="automation-draft-sort">정렬<select id="automation-draft-sort"><option value="RECENT">최근 저장순</option><option value="NAME">이름순</option></select></label>
+ <button class="button" id="automation-draft-reset" type="button">검색·필터 초기화</button>
+ <span id="automation-draft-count" class="automation-draft-count" role="status" aria-live="polite">저장 0건 · 표시 0건</span>
+</div><p id="automation-draft-state-count" class="automation-draft-state-count" role="status" aria-live="polite">기본 룰 현재 조건 0 · 이전 조건 0 · 신규 룰 초안 0</p><p class="automation-draft-help"><strong>수정</strong>: 기존 초안 업데이트 · <strong>복제</strong>: 별도 새 초안 작성 · <strong>삭제</strong>: 로컬 초안 제거. <strong>기본 룰 현재 조건</strong>은 다음 기본 RULE Dry Run에 참조되며, 삭제·재저장 시 최신 조건이 바뀔 수 있습니다. <strong>신규 룰 초안</strong>은 실제 실행에 연결되지 않습니다. Jira 변경은 차단됩니다.</p>
+<div id="automation-draft-list" class="rules-list" aria-live="polite">저장된 초안 없음</div></section></div>
+</div>
+<div id="ux-pane-templates" class="ux-nav-pane" role="tabpanel" aria-labelledby="ux-tab-templates" tabindex="-1" hidden>
+ <div class="ux-template-toolbar"><div><h3>규칙 템플릿</h3><p>예시 또는 내 템플릿을 선택하면 저장되지 않은 새 초안으로 열립니다.</p></div><div class="ux-template-filters" role="group" aria-label="템플릿 종류 필터"><button type="button" class="is-active" data-template-filter="ALL" aria-pressed="true">전체</button><button type="button" data-template-filter="BUILTIN" aria-pressed="false">기본 제공 4종</button><button type="button" data-template-filter="CUSTOM" aria-pressed="false">내 템플릿</button></div></div>
+<section class="ux-library-quickstart" aria-label="템플릿에서 시작">
+ <div><h3>빠른 시작</h3><p>자주 사용하는 자동화를 선택하면 새 미저장 규칙으로 열립니다.</p></div>
+ <div class="ux-starter-choices">
+  <button type="button" data-ux-template="done-label"><strong>완료 일감 검수 표시</strong><small>완료 조건 → 라벨 추가</small></button>
+  <button type="button" data-ux-template="label-cleanup"><strong>임시 라벨 정리</strong><small>완료 조건 → 라벨 제거</small></button>
+  <button type="button" data-ux-template="due-shift"><strong>기한 7일 연장</strong><small>기한 존재 → 날짜 이동</small></button>
+  <button type="button" data-ux-template="component-add"><strong>Task 컴포넌트 추가</strong><small>Task 조건 → 컴포넌트 추가</small></button>
+ </div>
+ <p class="ux-template-safety">템플릿은 시작 예시입니다. 내용을 확인한 뒤 저장하세요. 자동 실행되지는 않습니다.</p>
+</section>
+<section class="ux-user-templates" aria-labelledby="ux-user-template-title">
+ <div class="ux-user-templates-header"><div><h3 id="ux-user-template-title">내 템플릿 <span id="automation-template-count" class="ux-template-count">저장 0개</span></h3><p>저장된 초안의 설정을 별도로 보관해 재사용합니다. 사용 시 새 미저장 규칙으로 열리며 Jira 변경은 발생하지 않습니다.</p></div></div>
+ <form id="automation-template-create" class="ux-template-create" hidden>
+  <strong>저장된 초안을 사용자 템플릿으로 등록</strong>
+  <p id="automation-template-origin"></p>
+  <label for="automation-template-name">템플릿 이름 <input id="automation-template-name" maxlength="100" required placeholder="템플릿 이름" autocomplete="off"/></label>
+  <div class="ux-template-create-actions"><button class="button primary" type="submit" id="automation-template-submit">템플릿 등록</button><button class="button" type="button" id="automation-template-cancel">취소</button></div>
+  <p id="automation-template-create-feedback" role="alert" aria-live="polite"></p>
+ </form>
+ <div id="automation-template-list" class="ux-user-template-list" aria-live="polite"><p>사용자 템플릿 없음</p></div>
+</section>
+</div>
+<details class="ux-safety-details"><summary>로컬 초안 · 변경 미리보기 · Jira 쓰기 차단 상세 안내</summary>
+<section class="ux-contract-panel" aria-label="현재 규칙 지원 범위">
+  <div class="ux-contract-heading"><strong>현재 이용 범위</strong><span>규칙 작성·미리보기 전용</span></div>
+  <div class="ux-contract-items">
+    <div><span class="ux-contract-step">01</span><strong>로컬 초안</strong><small>PC에만 저장</small></div>
+    <div><span class="ux-contract-step">02</span><strong>변경 영향 미리보기</strong><small>읽기 전용</small></div>
+    <div class="ux-contract-blocked"><span class="ux-contract-step">03</span><strong>Jira 실제 변경 차단</strong><small>실제 적용 불가</small></div>
+  </div>
+  <p>‘예약 실행’은 초안에 기록되는 설정입니다. 실제 자동 실행과 Jira 변경은 수행되지 않습니다.</p>
+</section>
+</details>
+</div>
+<div id="automation-editor-screen" class="automation-screen automation-editor-screen" hidden>
+<div class="ux-editor-anchor" id="ux-rule-editor">
+ <div class="ux-editor-headline"><button class="button ux-back-library" id="automation-back-library" type="button">← 규칙 라이브러리</button><div><h3 id="automation-editor-title" tabindex="-1">새 규칙 만들기</h3><p id="automation-editor-description">실행 작업과 적용 조건을 구성합니다. 저장 전에는 Jira에 반영되지 않습니다.</p></div></div>
+ <span class="ux-editor-status" id="automation-editor-status">로컬 초안 · Jira 변경 차단</span>
+</div>
+<div class="ux-editor-mode-notice" id="automation-editor-edit-hint" data-mode="new" role="status"><strong>새 초안을 작성하고 있습니다</strong><span>저장하면 새로운 로컬 초안이 생성됩니다.</span></div>
+<div class="uxr2-handoff" id="uxr2-handoff" role="status" aria-live="polite" hidden>
+  <div><strong>규칙 저장 완료 · 다음 단계</strong><span id="uxr2-handoff-detail">저장된 규칙으로 Dry Run을 준비할 수 있습니다.</span></div>
+  <button class="button primary" id="uxr2-handoff-dry" type="button">Dry Run 검증 준비</button>
+</div>
+<div class="automation-mode-switch" role="group" aria-label="자동화 규칙 작성 방식">
+<button type="button" data-automation-switch="conditions" aria-pressed="true" class="selected"><strong>기본 룰 활용</strong><small>제공된 RULE-001~006의 조건만 변경</small></button>
+<button type="button" data-automation-switch="composer" aria-pressed="false"><strong>사용자 정의 룰</strong><small>실행 작업과 적용 조건을 직접 구성</small></button>
+</div>
+<div class="automation-flow" aria-label="규칙 작성 순서"><span>01 · 실행 작업</span><span>02 · 적용 조건</span><span>03 · 실행 시점</span><span>04 · 확인 및 저장</span></div>
+<div class="automation-mode-view" data-automation-mode="conditions"><div class="automation-intro"><strong>기본 룰 활용</strong><span>검증된 RULE-001~006의 실행 내용은 보존하고, 적용 대상을 제한하는 조건만 추가합니다.</span></div>
+<div class="inspect-tools builder-context"><span>대상 프로젝트</span><strong id="designer-project">프로젝트 없음</strong><button class="button" id="rule-new" type="button">새 조건 초안</button></div><div class="builder-layout"><div class="builder-main"><section class="editor-step"><div class="editor-step-head"><span class="editor-step-number">01</span><div class="editor-step-title"><h3>무엇을 할까요?</h3><p>실행 작업은 제공된 기본 룰을 그대로 사용합니다.</p></div></div><div class="form-grid"><label>사용할 기본 룰<select id="rule-action"></select></label><label>시작 템플릿 · 선택 사항<select id="rule-preset"></select></label><label>규칙 이름<input id="rule-name" maxlength="100" placeholder="예: 완료된 일감의 날짜 누락 보정"/></label></div><p class="automation-field-note">기본 룰의 동작은 변경하지 않습니다. 템플릿 선택 시 입력 중인 조건이 교체됩니다.</p></section><section class="editor-step"><div class="editor-step-head"><span class="editor-step-number">02</span><div class="editor-step-title"><h3>어떤 일감에 적용할까요?</h3><p>해당 룰을 적용할 일감의 조건을 설정합니다.</p></div></div><div class="rule-editor-heading"><strong>적용 조건 · 선택 사항</strong><button class="button" id="rule-condition-add" type="button">+ 조건 추가</button></div><label class="automation-match">조건 결합 방식<select id="rule-match"><option value="ALL">모두 만족</option><option value="ANY">하나 이상 만족</option></select></label><div class="rule-conditions" id="rule-condition-rows"></div></section><section class="editor-step"><div class="editor-step-head"><span class="editor-step-number">03</span><div class="editor-step-title"><h3>언제 실행할까요?</h3><p>실행 시점은 초안에만 기록됩니다. 실제 예약 실행과 자동 연결되지 않습니다.</p></div></div><div class="form-grid"><label>실행 시점<select id="rule-trigger"><option value="MANUAL">수동 실행</option><option value="SCHEDULED">예약 실행 · 별도 설정 필요</option></select></label></div></section><div class="automation-review-step"><span class="editor-step-number">04</span><div><strong>미리보기 · 저장</strong><small>초안 저장과 읽기 전용 미리보기는 별개입니다. Jira 실제 변경은 차단됩니다.</small></div></div><div class="ux-basic-impact" id="ux-basic-impact" role="note"><strong>기본 룰 조건 저장 전 확인</strong><p>저장하면 선택한 기본 RULE의 <b>최신 적용 조건</b>이 바뀔 수 있습니다. 다른 룰의 동작이나 Jira 일감은 변경하지 않습니다.</p></div><div class="footer-actions builder-savebar"><p class="savebar-hint">기본 룰 최신 조건에 반영될 수 있습니다. 초안 저장 전 영향 범위를 확인하세요.</p><button class="button" id="rule-preview-button" type="button">변경 영향 미리보기</button><button class="button primary" id="rule-save" type="button">조건 초안 저장</button><button class="button danger-text" hidden="" id="rule-delete" type="button">선택 조건 초안 삭제</button></div></div><aside aria-label="실시간 규칙 요약" class="builder-aside"><div class="builder-preview-heading"><span class="preview-indicator"></span><div><strong>규칙 요약</strong><small>작성 중인 조건과 작업을 실시간으로 확인</small></div></div><div class="rule-preview" id="rule-preview">템플릿을 선택하면 예상 조건이 여기에 표시됩니다.</div><p class="builder-preview-foot">미리보기와 저장은 Jira 데이터를 변경하지 않습니다. 실제 적용 전 Dry Run에서 작업 후보를 확인하세요.</p></aside></div><section class="content-group saved-drafts automation-legacy-drafts" hidden><h3 class="minor-heading">기본 룰 조건 초안 <small>선택하면 편집할 수 있습니다. Jira 실행에는 반영되지 않습니다.</small></h3><div class="rules-list" id="rule-draft-list"></div></section></div>
+<div class="automation-mode-view" data-automation-mode="composer" hidden><div class="automation-intro"><strong>사용자 정의 룰</strong><span>기본 룰로 처리할 수 없는 자동화를 직접 만듭니다. 12개 실행 작업 중 하나를 직접 선택하고 필요한 값만 입력합니다. 모든 설정은 로컬 초안으로 저장됩니다.</span></div>
+<div class="inspect-tools builder-context"><span>대상 프로젝트</span><strong id="composer-project">프로젝트 없음</strong><label class="composer-template-picker">규칙 템플릿<select id="composer-template" aria-label="규칙 템플릿 선택"><option value="done-label">완료 → 검수 라벨</option><option value="label-cleanup">임시 라벨 제거</option><option value="due-shift">기한 7일 연장</option><option value="component-add">컴포넌트 추가</option></select></label><button class="button" id="composer-example" type="button">템플릿 적용</button><button class="button" id="composer-new" type="button">새 룰</button></div><div class="builder-layout"><div class="builder-main"><section class="editor-step"><div class="editor-step-head"><span class="editor-step-number">01</span><div class="editor-step-title"><h3>무엇을 할까요?</h3><p>12개 실행 작업 중 원하는 작업을 선택하세요. 한 규칙에 최대 5개까지 추가할 수 있으며, 프로젝트별 지원 정보는 아래에서 확인할 수 있습니다.</p></div></div><div class="rule-editor-heading"><strong>실행 작업 <span class="composer-action-count">12종 지원</span></strong><button class="button" id="composer-action-add" type="button">+ 작업 추가</button></div><div class="composer-actions" id="composer-action-rows"></div></section><section class="editor-step"><div class="editor-step-head"><span class="editor-step-number">02</span><div class="editor-step-title"><h3>어떤 일감에 적용할까요?</h3><p>어떤 일감에 적용할지 정의합니다.</p></div></div><div class="rule-editor-heading"><strong>적용 조건 · 선택 사항</strong><div class="inline-controls"><label class="inline-select-label">조건 결합<select id="composer-match"><option value="ALL">모두 만족 (AND)</option><option value="ANY">하나 이상 만족 (OR)</option></select></label><button class="button" id="composer-condition-add" type="button">+ 조건 추가</button></div></div><div class="rule-conditions" id="composer-condition-rows"></div></section><section class="editor-step"><div class="editor-step-head"><span class="editor-step-number">03</span><div class="editor-step-title"><h3>실행 시점은 어떻게 기록할까요?</h3><p>실행 시점은 초안 설정입니다. 실제 예약 자동화나 Jira 변경으로 연결되지 않습니다.</p></div></div><div class="form-grid"><label>룰 이름<input id="composer-name" maxlength="100" placeholder="예: 완료 일감에 검수 라벨 추가"/></label><label>실행 시점<select id="composer-trigger"><option value="MANUAL">수동 실행</option><option value="SCHEDULED">예약 실행 · 별도 설정 필요</option></select></label></div></section><section class="composer-preflight" aria-labelledby="composer-preflight-title">
+  <div class="composer-preflight-heading"><div><h3 id="composer-preflight-title">Jira 지원 범위 확인 <span class="composer-preflight-optional">선택 · 읽기 전용</span></h3><p>규칙 작성 후 프로젝트와 개별 일감의 지원 정보를 확인합니다. 조회 결과는 실제 실행 가능 여부나 승인으로 사용되지 않습니다.</p></div></div>
+  <div class="composer-preflight-block">
+    <div class="composer-preflight-label"><strong>프로젝트 지원 정보</strong><span>선택한 프로젝트의 12종 작업에 대한 참고 판정</span></div>
+    <div class="composer-capability-bar" id="composer-capability-bar" role="status" aria-live="polite"><span id="composer-capability-summary">프로젝트별 지원 여부 확인 전</span><button class="button" id="composer-capability-refresh" type="button">지원 여부 새로고침</button></div>
+    <div class="composer-capability-details" id="composer-capability-details" hidden></div>
+  </div>
+  <div class="composer-preflight-block">
+    <div class="composer-preflight-label"><strong>특정 일감 확인</strong><span>필드 편집 후보와 현재 가능한 Workflow 전환 조회</span></div>
+    <div class="composer-issue-bar"><label for="composer-issue-key">일감 키</label><input id="composer-issue-key" autocomplete="off" spellcheck="false" placeholder="예: DEMO-1234" maxlength="80" aria-label="일감 키"/><button class="button" id="composer-issue-check" type="button">일감별 확인</button></div>
+    <p id="composer-issue-status" class="composer-issue-status" role="status" aria-live="polite">일감을 입력하면 편집 필드와 가능한 상태 전환을 조회합니다.</p>
+    <div class="composer-issue-details" id="composer-issue-details" hidden></div>
+  </div>
+</section><div class="automation-review-step"><span class="editor-step-number">04</span><div><strong>미리보기 · 저장</strong><small>조건과 작업을 확인하고 로컬 초안으로 저장합니다. Jira 실제 변경은 수행하지 않습니다.</small></div></div><div class="composer-flow-strip" id="composer-flow-strip" role="status" aria-live="polite" aria-atomic="true" aria-label="룰 작성 진행 현황">
+  <div class="composer-flow-item" id="composer-flow-draft" data-state="idle"><strong>초안 저장</strong><span id="composer-flow-draft-text">저장 전</span></div>
+  <div class="composer-flow-item" id="composer-flow-preview" data-state="idle"><strong>변경 미리보기</strong><span id="composer-flow-preview-text">미검증</span></div>
+  <div class="composer-flow-item" id="composer-flow-advisory" data-state="idle"><strong>일감별 확인 (선택)</strong><span id="composer-flow-advisory-text">Jira 미리보기 후 확인</span></div>
+</div><div class="footer-actions builder-savebar"><p class="savebar-hint">저장과 미리보기는 독립 작업입니다. 저장된 초안도 변경 후 다시 검증해야 합니다. Jira 변경은 0건입니다.</p><button class="button" id="composer-validate" type="button">변경 영향 미리보기</button><button class="button" id="composer-result-jump" type="button" hidden>미리보기 결과 보기</button><button class="button primary" id="composer-save" type="button">새 룰 초안 저장</button><button class="button danger-text" hidden="" id="composer-delete" type="button">선택 초안 삭제</button></div><div id="composer-save-feedback" class="composer-save-feedback" data-kind="idle" role="status" aria-live="polite" hidden></div><div id="composer-validation-feedback" class="composer-validation-feedback" data-kind="idle" role="status" aria-live="polite" aria-atomic="true" hidden></div></div><aside aria-label="실시간 규칙 요약" class="builder-aside"><div class="builder-preview-heading"><span class="preview-indicator"></span><div><strong>규칙 요약</strong><small>작성 중인 조건과 작업을 실시간으로 확인</small></div></div><div class="rule-preview" id="composer-preview">조건과 실행 작업을 입력하세요. 모든 규칙은 아직 초안 상태입니다.</div><p class="builder-preview-foot">미리보기와 저장은 Jira 데이터를 변경하지 않습니다. 실제 적용 전 Dry Run에서 작업 후보를 확인하세요.</p></aside></div><section class="content-group automation-sample-result" id="composer-result-section" tabindex="-1"><div class="ux-review-navigation"><div class="ux-review-navigation-actions"><button class="button" id="ux-review-back-edit" type="button">← 규칙 편집으로 돌아가기</button><button class="button" id="ux-review-back-library" type="button">규칙 라이브러리</button></div><span>읽기 전용 검토 · Jira 실제 변경 차단</span></div><div class="composer-result-heading"><div class="section-subtitle"><h3>변경 영향 검토</h3><p>DEMO 샘플 또는 Jira 읽기 전용 조회(최대 250건) 결과입니다. 실제 편집 권한과 Workflow 전환 가능 여부는 별도 확인이 필요합니다.</p></div></div><div id="composer-preview-metrics" class="composer-preview-metrics" aria-label="Dry Run 결과 건수" hidden></div><div class="result-summary" id="composer-sample-summary">서버 검증을 실행하면 DEMO 또는 Jira 일감의 예상 변경값이 표시됩니다. 실제 Jira 변경은 수행하지 않습니다.</div><p id="composer-preview-coverage" class="composer-preview-coverage" role="status" aria-live="polite" hidden></p><div id="composer-issue-advisory" class="composer-issue-advisory" hidden><div class="composer-issue-advisory-toolbar"><div><strong>변경 예상 일감별 확인</strong><small>필드 편집 후보와 Workflow 전환을 최대 5건만 추가 조회합니다. 실제 Jira 변경 없음.</small></div><button id="composer-advisory-run" class="button" type="button">일감별 지원 여부 확인 · 최대 5건</button></div><p id="composer-advisory-status" class="composer-advisory-status" role="status" aria-live="polite">미확인 · 버튼을 눌러 조회하세요.</p><div id="composer-advisory-results" class="composer-advisory-results" aria-label="일감별 확인 결과"></div></div><div class="composer-review-controls" id="composer-review-controls" hidden aria-label="미리보기 상세 검색 및 필터"><div class="composer-review-heading"><strong>상세 결과 찾기</strong><span id="composer-review-active" class="composer-review-active" hidden>필터 적용 중</span></div><div class="composer-review-fields"><label for="composer-review-filter">변경 여부<select id="composer-review-filter"><option value="ALL">전체 작업</option><option value="CHANGED">변경 예상만</option><option value="UNCHANGED">변경 없음만</option></select></label><label for="composer-review-query">결과 검색<input id="composer-review-query" type="search" placeholder="일감 키·제목·작업·변경값 검색" autocomplete="off" aria-describedby="composer-review-note"/></label><button class="button" id="composer-review-reset" type="button" disabled>필터 초기화</button></div><p id="composer-review-count" class="composer-review-count" role="status" aria-live="polite"></p><p id="composer-review-note" class="composer-review-note">검색·필터는 상세 최대 50건에만 적용됩니다. 상단 집계와 검토용 CSV는 원본 Dry Run 결과를 유지합니다.</p></div><div id="composer-review-selection" class="composer-review-selection" hidden aria-label="검토 대상 일감 선택"><div class="composer-review-selection-info"><strong>검토 대상 일감</strong><span id="composer-review-selection-count" role="status" aria-live="polite">검토 대상 0건</span><small>상세 최대 50건 중 선택합니다. 필터 밖에 남은 선택도 유지됩니다. 선택 CSV에는 선택 일감의 모든 작업이 포함되며 실행 대상 지정·승인과 무관합니다.</small></div><div class="composer-review-selection-buttons"><button class="button" id="composer-review-select-visible" type="button">현재 표시 일감 선택</button><button class="button" id="composer-review-selection-clear" type="button" disabled>선택 해제</button></div></div><div id="composer-export-panel" class="composer-export-panel" aria-label="검토 결과 CSV 내보내기" hidden><div class="composer-export-intro"><strong>검토 결과 내보내기</strong><span>두 파일은 용도가 다릅니다. 전체는 원본 상세 스냅샷, 선택은 체크한 일감만 포함합니다.</span></div><div class="composer-export-buttons"><button class="button" id="composer-export-csv" type="button" hidden>전체 결과 CSV</button><button class="button" id="composer-review-selection-export" type="button" disabled>선택 결과 CSV · 0건</button></div><p id="composer-export-note" class="composer-export-note" hidden>두 CSV 모두 검증된 상세 최대 50건만 대상으로 합니다. 선택 결과에는 선택 일감의 모든 작업이 포함되며 검색·필터는 CSV 원본을 바꾸지 않습니다. Jira 업무 정보가 포함될 수 있습니다. 실행 대상 지정·승인이 아닙니다.</p></div><div class="table-wrap composer-preview-table"><table><thead><tr><th>조회 일감</th><th>실행 작업</th><th>기존 값</th><th>예상 값</th><th>확인 상태</th></tr></thead><tbody id="composer-sample-rows"><tr><td class="empty-cell" colspan="5">미리보기 결과가 없습니다.</td></tr></tbody></table></div></section><section class="content-group saved-drafts automation-legacy-drafts" hidden><h3 class="minor-heading">저장된 새 룰 초안 <small>기존 기본 RULE과 분리되어 저장됩니다.</small></h3><div class="rules-list" id="composer-draft-list"></div></section></div>
+
+</div><!-- /automation-editor-screen -->
+</section>
+<section class="panel" data-panel="rules" hidden="">
+<div class="section-title"><div><h2>기본 제공 룰 목록</h2><p>v1.3.10의 규칙 정의를 보존했습니다. 현재 Jira 계층 및 변경 이력 기반 평가를 지원합니다. 실제 변경은 차단합니다.</p></div><span class="hint">계약 기준</span></div>
+<div class="rules-list" id="rule-list"></div>
+</section>
+<div class="detail-backdrop" hidden="" id="detail-backdrop"></div><aside aria-labelledby="detail-title" aria-modal="true" class="detail-drawer" hidden="" id="detail-drawer" role="dialog"><div class="detail-head"><div><span class="detail-overline">DRY RUN · RESULT DETAIL</span><h2 id="detail-title">평가 결과 상세</h2></div><button aria-label="상세 닫기" class="icon-close" id="detail-close" type="button">×</button></div><div class="detail-body"><div class="detail-meta"><span id="detail-rule">—</span><span class="detail-state" id="detail-outcome">—</span></div><div class="detail-section"><h3>변경 비교</h3><p class="detail-field" id="detail-field">—</p><div class="value-compare"><div><span>현재 값</span><strong id="detail-before">—</strong></div><div class="compare-chevron">→</div><div><span>변경 후보</span><strong id="detail-after">—</strong></div></div></div><div class="detail-section"><h3>판정 근거</h3><p id="detail-reason">—</p></div><div class="safe-statement">이 결과는 읽기 전용 Dry Run입니다. Jira에 변경 요청을 보내지 않았습니다.</div></div></aside></main>
+</div>
+</div>
+<script defer="" src="/app.js"></script>
+</body></html>
