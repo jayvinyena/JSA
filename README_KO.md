@@ -1,21 +1,14 @@
-# JSA Local — UX-R5-C v1.5.88 (2026.12.01)
+# JSA Local — 개발 소스 및 Windows 배포본
 
-## 변경사항
+Jira 프로젝트별 규칙·Dry Run을 관리하는 Windows 로컬 실행형 자동화 도구입니다.
 
-- 규칙 화면을 **기본 제공 룰 / 사용자 정의 규칙 / 기본 룰 조건 이력** 세 영역으로 구분
-- 사용자 정의 규칙 목록에 이름 검색, 수정·복제·템플릿 저장·삭제 액션 제공
-- 기본 룰 행의 `조건 이력`에서 해당 RULE의 기존 조건 이력으로 직접 이동
-- 조건 이력과 전체 초안의 고급 관리는 기본적으로 접힌 상태로 유지
-- 저장된 사용자 정의 룰을 **실행 미연결 초안**으로 정확히 표기
-- 프로젝트 변경 시 이전 규칙 검색 조건과 이력 펼침 상태 초기화
-- 기존 규칙 엔진, SQLite, 예약 실행, Slack 알림, Jira Production Write 차단 유지
+## 현재 기준 (2026-12-02)
 
-## 실행
+- **최신 Windows 배포 패키지:** RC1-HF5-H7 / 앱 **v1.5.92** — [배포 ZIP](releases/JSA_LOCAL_DESKTOP_RC1_HF5_H7_BUILD_SYNC_V1_5_92_20261202.zip).
+- **main 브랜치 TypeScript 원본:** UX-R5-C / **v1.5.88** 기준. 최신 ZIP은 실행 파일·설치 스크립트를 포함하지만 같은 버전의 TypeScript 원본 전체는 포함하지 않습니다. 따라서 `main`의 `npm run build` 결과가 v1.5.92와 동일하다고 가정하면 안 됩니다.
+- **안전 정책:** 실제 Jira 변경(Production Write) 차단, 조회와 Dry Run만 허용.
+- **수락 상태:** ZIP 무결성 확인 완료; 실제 Windows 설치·Jira 연동·실업무 Dry Run 수락 대기.
 
-Windows: `START_HERE.cmd` 실행. 오프라인 점검: `WINDOWS_ACCEPT_UXR5C.cmd` 실행.
+상세 변경 내역: [최신 배포 안내](releases/README_KO.md) · [릴리스 상태](docs/RELEASE_STATUS.md) · [개발 이력](docs/DEVELOPMENT_HISTORY.md).
 
-Node.js >=22.16.0에서 `npm run build`, `npm test` 지원.
-
-**BUILD_MARKER:** `JSA_LOCAL_UXR5C_V1_5_88_20261201`
-
-Windows 네이티브 실제 실행 수락은 미실시입니다. 공개용 소스 스냅샷은 회사 프로젝트·계정·로컬 DB를 포함하지 않습니다.
+공개 저장소이므로 계정·토큰·실제 Jira 내역·SQLite 데이터·운영 로그를 커밋하지 마세요.

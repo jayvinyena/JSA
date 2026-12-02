@@ -17,6 +17,7 @@ logs/
 tmp/
 temp/
 *.zip
+!releases/JSA_LOCAL_DESKTOP_RC1_HF5_H7_BUILD_SYNC_V1_5_92_20261202.zip
 *.7z
 *.exe
 *.msi

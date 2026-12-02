@@ -1,19 +1,14 @@
-# JSA Local — UX-R5-C v1.5.88
+# JSA Local — public development source and desktop release
 
-Windows-first, local-first Jira rule workbench, with explicit read-only Dry Runs.
+A Windows-first, local-first Jira rule workbench for project-specific rules and read-only Dry Runs.
 
-## Main features
-- Built-in six rule catalog with per-project enabled/disabled state
-- Separate saved user rule list and optional base-rule condition history
-- Explicit rule activation save and guarded local draft editing
-- Dry Run execution review, Run comparisons, CSV export, operations and Slack settings
+## Current versions (2026-12-02)
 
-**Jira Production Write is disabled.** Rule activation affects future local Dry Run evaluation, not Jira issues. User-defined rules are saved drafts and are not automatically executable.
+- **Latest packaged desktop release:** RC1-HF5-H7 / app **v1.5.92** — [download the verified ZIP](releases/JSA_LOCAL_DESKTOP_RC1_HF5_H7_BUILD_SYNC_V1_5_92_20261202.zip).
+- **Main-branch TypeScript source baseline:** UX-R5-C / **v1.5.88**. The packaged v1.5.92 compiled runtime and installation scripts are preserved inside the ZIP; the full corresponding TypeScript source was **not included** with that installation package. Do **not** treat `npm run build` from main as a reproducible v1.5.92 build.
+- **Safety:** Jira Production Write remains disabled. Read-only Dry Run does not modify Jira issues.
+- **Acceptance:** package integrity verified; native Windows installation, actual Jira credentials/project access, and operational Dry Run acceptance remain pending.
 
-Run `npm run build`, `npm test`, or use `START_HERE.cmd` on Windows. Node.js >=22.16.0 required. Windows-native acceptance remains pending.
+For installation, release changes, checksum, and upgrade safety, see [desktop release notes](releases/README_KO.md) and [release status](docs/RELEASE_STATUS.md).
 
-Latest BUILD_MARKER: `JSA_LOCAL_UXR5C_V1_5_88_20261201`.
-
-Historical release notes and current source status: [development history](docs/DEVELOPMENT_HISTORY.md) and [release status](docs/RELEASE_STATUS.md).
-
-The public source intentionally excludes credentials, company profiles, local SQLite databases and private evidence.
+The repository is public. Never commit real Jira account profiles, API tokens, Slack webhooks, local SQLite databases, private data exports, or operational logs.
